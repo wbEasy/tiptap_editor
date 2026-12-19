@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# logs, backups, archives at the module root
+*.log
+*.bak
+*.orig
+/*.zip
+
+# Markdown files (notes, roadmaps, guides) stay on disk, not in the repository
+*.md
+
+# Standalone demo page, not used by the module: stays local.
+/FileTree.html
