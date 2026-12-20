@@ -214,4 +214,4 @@ GPL-compatible licenses:
 | Tabler Icons (toolbar and menu icons, inlined in `tiptap.bundle.js`) | MIT | https://github.com/tabler/tabler-icons/blob/main/LICENSE |
 
 DOMPurify is dual-licensed; it is used here under its MPL-2.0 arm, which combines with GPLv2 code. 
-See `LICENSE.md` at the root of the distribution for WBCE's own license text.
+`LICENSE.md` in this module lists every bundled component with its author and license; `LICENSE` is the GPL v2 text. WBCE's own license text is in `LICENSE.md` at the root of the distribution.
