@@ -14,6 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `tiptap_frontend_assets()` in `include.php`.
 - Callouts in four colours (green, red, yellow, blue) chosen from a dropdown.
 - Code languages JavaScript and HTT (LayoutParser templates).
+- Tabler Icons (MIT), which the toolbar and menu icons are taken from, are now listed in the
+  README's license table.
 
 ### Changed
 - Toggles are saved without `open` and start closed on the published page; the editor

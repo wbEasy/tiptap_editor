@@ -211,6 +211,7 @@ GPL-compatible licenses:
 | marked (`marked.min.js`)         | MIT                  | https://github.com/markedjs/marked/blob/master/LICENSE.md     |
 | DOMPurify (`dompurify.min.js`)   | Apache-2.0 / MPL-2.0 | https://github.com/cure53/DOMPurify/blob/main/LICENSE         |
 | highlight.js (from MarkdownWbce) | BSD-3-Clause         | https://github.com/highlightjs/highlight.js/blob/main/LICENSE |
+| Tabler Icons (toolbar and menu icons, inlined in `tiptap.bundle.js`) | MIT | https://github.com/tabler/tabler-icons/blob/main/LICENSE |
 
 DOMPurify is dual-licensed; it is used here under its MPL-2.0 arm, which combines with GPLv2 code. 
 See `LICENSE.md` at the root of the distribution for WBCE's own license text.
