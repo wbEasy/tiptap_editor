@@ -439,6 +439,14 @@
   line-height: 1;
 }
 
+/* Colour variants — green (above) is also what a callout saved without a colour gets */
+.wbce-prose .ev-callout[data-callout="blue"]   { border-color: #b9d6f7; background-color: #eaf3fe; color: #14395f; }
+.wbce-prose .ev-callout[data-callout="blue"]::before   { content: "ℹ️"; }
+.wbce-prose .ev-callout[data-callout="yellow"] { border-color: #f3dd9a; background-color: #fff8e1; color: #5c4400; }
+.wbce-prose .ev-callout[data-callout="yellow"]::before { content: "⚠️"; }
+.wbce-prose .ev-callout[data-callout="red"]    { border-color: #f2b8b4; background-color: #fdeceb; color: #6b1d17; }
+.wbce-prose .ev-callout[data-callout="red"]::before    { content: "⛔"; }
+
 .wbce-prose .ev-callout > *:first-child { margin-top: 0; }
 .wbce-prose .ev-callout > *:last-child  { margin-bottom: 0; }
 

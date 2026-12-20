@@ -217,6 +217,12 @@
   content: attr(data-placeholder); color: #bbc0c5;
   float: left; height: 0; pointer-events: none;
 }
+/* No hint inside a list item (bullet, numbered, task), a quote or the body of a
+ * toggle: the marker / bar / frame already says "type here", and the floated hint
+ * sat on top of it instead of after it. (The toggle TITLE keeps its hint.) */
+.ev-prose li .is-empty::before,
+.ev-prose blockquote .is-empty::before,
+.ev-prose .ev-toggle-body .is-empty::before { content: none; }
 
 /* ---- Task list — 4 states ---- */
 .ev-prose ul[data-type="taskList"]                          { list-style: none; padding-left: 2px; margin: 6px 0; }
@@ -268,20 +274,25 @@
 .ev-drag-ghost-badge { flex: 0 0 auto; background: var(--ev-accent); color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; }
 
 /* ---- Toggle / Collapse ---- */
+/* Two parts: a title bar that stays visible when the toggle is closed, and the
+ * body that opens and closes below a divider. */
 .ev-prose .ev-toggle {
-  position: relative; margin: 8px 0; padding: 6px 12px 6px 30px;
-  border: 1px solid var(--ev-border); border-radius: 10px; background: #fcfcfd;
+  position: relative; margin: 8px 0; padding: 0; overflow: hidden;
+  border: 1px solid var(--ev-border); border-radius: 10px; background: #fff;
 }
 .ev-prose .ev-toggle-arrow {
-  position: absolute; left: 6px; top: 7px; width: 20px; height: 20px;
+  position: absolute; left: 8px; top: 8px; width: 20px; height: 20px;
   display: grid; place-items: center; color: var(--ev-muted); cursor: pointer; user-select: none;
 }
-.ev-prose .ev-toggle-arrow::before { content: "▸"; transition: transform .15s; font-size: 12px; }
+.ev-prose .ev-toggle-arrow::before { content: "▸"; transition: transform .15s; font-size: 17px; line-height: 1; }
 .ev-prose .ev-toggle[data-open="true"] .ev-toggle-arrow::before { transform: rotate(90deg); }
-.ev-prose .ev-toggle-content > summary { display: block; list-style: none; font-weight: 600; cursor: text; outline: none; }
+.ev-prose .ev-toggle-content > summary {
+  display: block; list-style: none; font-weight: 600; cursor: text; outline: none;
+  padding: 8px 12px 8px 34px; min-height: 22px; background: #f3f5f7;
+}
 .ev-prose .ev-toggle-content > summary::-webkit-details-marker { display: none; }
 .ev-prose .ev-toggle[data-open="false"] .ev-toggle-body { display: none; }
-.ev-prose .ev-toggle-body { padding-top: 4px; }
+.ev-prose .ev-toggle-body { padding: 8px 12px 8px 34px; border-top: 1px solid var(--ev-border); }
 .ev-prose .ev-toggle-body > * { margin: 3px 0; }
 
 /* ---- Image ---- */
@@ -298,13 +309,23 @@
 .ev-img-wrap:hover .ev-img-size-label,
 .ev-img-wrap.ProseMirror-selectednode .ev-img-size-label { opacity: 1; }
 
-/* ---- Callout ---- */
+/* ---- Callout (four colours: green = default, red, yellow, blue) ---- */
 .ev-prose .ev-callout {
   position: relative; background: var(--ev-accent-soft);
   border: 1px solid #c8ebd3; border-radius: 10px;
   padding: 12px 14px 12px 46px; margin: 10px 0;
 }
 .ev-prose .ev-callout::before { content: "💡"; position: absolute; left: 14px; top: 11px; font-size: 17px; }
+.ev-prose .ev-callout[data-callout="blue"]   { background: #eaf3fe; border-color: #b9d6f7; }
+.ev-prose .ev-callout[data-callout="blue"]::before   { content: "ℹ️"; }
+.ev-prose .ev-callout[data-callout="yellow"] { background: #fff8e1; border-color: #f3dd9a; }
+.ev-prose .ev-callout[data-callout="yellow"]::before { content: "⚠️"; }
+.ev-prose .ev-callout[data-callout="red"]    { background: #fdeceb; border-color: #f2b8b4; }
+.ev-prose .ev-callout[data-callout="red"]::before    { content: "⛔"; }
+/* the editor's node view: colour picker bar + the body the blocks live in */
+.ev-prose .ev-callout-bar  { position: absolute; top: 6px; right: 8px; z-index: 3; }
+.ev-prose .ev-callout-body > * { margin: 0; }
+.ev-prose .ev-callout-body > * + * { margin-top: 6px; }
 .ev-prose .ev-callout > * { margin: 0; }
 
 /* ---- Table ---- */
@@ -573,3 +594,21 @@
 .ev-emoji-item { width: 36px; height: 36px; font-size: 20px; border: none; background: transparent; cursor: pointer; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background .1s; padding: 0; line-height: 1; }
 .ev-emoji-item:hover { background: var(--ev-hover); }
 .ev-emoji-nores { font-size: 13px; color: var(--ev-muted, #888); text-align: center; padding: 6px 0; }
+
+/* wbeSelect pickers (code language, callout colour): the widget copies the width
+ * of the <select> it replaces, so give that select a sensible one. */
+.ev-prose .ev-codebar .ev-lang        { width: 140px; }
+.ev-prose .ev-callout-bar .ev-lang    { width: 112px; }
+.ev-prose .ev-codebar .ws-el,
+.ev-prose .ev-callout-bar .ws-el      { font-family: var(--ev-font); font-size: 12.5px; }
+.ev-prose .ev-callout-bar .ws-tag-color { width: 13px; height: 13px; margin-top: 4px; }
+.ev-prose .ev-callout-bar .ws-opt-color { width: 13px; height: 13px; margin: 7px 10px 0 3px; }
+/* an open picker must float above the picker bars of the blocks below it */
+.ev-prose .ev-codebar:has(.ws--open),
+.ev-prose .ev-callout-bar:has(.ws--open) { z-index: 30; }
+.ev-prose .ev-codebar .ws-tag-color { width: 13px; height: 13px; margin-top: 4px; }
+.ev-prose .ev-codebar .ws-opt-color { width: 13px; height: 13px; margin: 7px 10px 0 3px; }
+.ev-prose .ev-codebar .ws-opt, .ev-prose .ev-callout-bar .ws-opt { white-space: nowrap; }
+/* code languages get a rounded square, callout colours stay round */
+.ev-prose .ev-codebar .ws-tag-color,
+.ev-prose .ev-codebar .ws-opt-color { border-radius: 3px; }
