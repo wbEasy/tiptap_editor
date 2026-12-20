@@ -8,6 +8,13 @@ if (count(get_included_files()) === 1) { header('HTTP/1.0 404 Not Found'); exit(
  *                            when you need TipTap specifically (e.g. docs_section).
  *   show_wysiwyg_editor()  — WBCE contract function; only defined if not yet declared
  *                            by another module so multiple modules on one page are safe.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ * @requirements WBCE 1.7.0, PHP 8.1
  */
 
 require_once __DIR__ . '/texts.php';

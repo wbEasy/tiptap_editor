@@ -2,6 +2,12 @@
  * WBCE TipTap Editor — editor.css
  * Scoped under .ev-* prefix; no page-layout selectors.
  * Designed to work inside the WBCE admin panel (dark or light theme).
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
  */
 
 :root {

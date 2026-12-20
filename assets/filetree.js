@@ -18,6 +18,12 @@
  *
  * enhance() skips anything inside a .ProseMirror: there the node views own the
  * DOM and replacing nodes underneath ProseMirror would corrupt its mapping.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
  */
 (function () {
     'use strict';

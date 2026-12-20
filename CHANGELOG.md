@@ -8,6 +8,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **`precheck.php`**: the installer now refuses the module on WBCE older than 1.7.0, PHP older
+  than 8.1 or without the `fileinfo` extension, and says which check failed.
+- File header (package, author, copyright, license, link, requirements) in every PHP, CSS and
+  JS file of the module.
 - **Proper i18n.** All texts now live in `languages/<CODE>.php` (EN and DE) instead of a table
   inside the bundle. Other languages are added by copying a file; missing keys fall back to
   English. Tooltips that were hard-coded in English (inline code, lists, link, image, emoji,

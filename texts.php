@@ -4,6 +4,13 @@
  * The module's texts, from languages/<LANGUAGE>.php. English is always loaded
  * first, so a language file may leave keys out and still gets a complete set.
  * Used by include.php (editor interface) and the helper endpoints (error messages).
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ * @requirements WBCE 1.7.0, PHP 8.1
  */
 if (count(get_included_files()) === 1) { header('HTTP/1.0 404 Not Found'); exit('404'); }
 

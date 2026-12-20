@@ -3,6 +3,13 @@
  * tiptap_editor/upload.php
  * Handles pasted / dropped image uploads from the editor.
  * Returns JSON: {"url": "..."} on success, {"error": "..."} on failure.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ * @requirements WBCE 1.7.0, PHP 8.1
  */
 
 define('WB_PATH', realpath(dirname(__FILE__) . '/../..'));

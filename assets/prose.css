@@ -1,6 +1,12 @@
 /* prose.css — TipTap frontend output styles
  * GitHub-inspired prose for WBCE TipTap content.
  * Scope: .wbce-prose wrapper around rendered HTML.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
  */
 
 /* ── Reset & base ─────────────────────────────────────────────────────────── */

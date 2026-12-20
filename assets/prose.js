@@ -19,6 +19,12 @@
  * Inside the editor none of this applies: there, highlighting is part of
  * tiptap.bundle.js. Token colours come from prose.css, not from a highlight.js
  * theme.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
  */
 (function () {
   'use strict';

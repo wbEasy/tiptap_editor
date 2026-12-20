@@ -5,6 +5,13 @@
  * followed by #anchor) into the real address — for the editor's "Open link".
  * Returns JSON: {"url": "..."}; "url" is empty when nothing could be resolved.
  * Logged-in users only; read-only, nothing is stored.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ * @requirements WBCE 1.7.0, PHP 8.1
  */
 
 define('WB_PATH', realpath(dirname(__FILE__) . '/../..'));
