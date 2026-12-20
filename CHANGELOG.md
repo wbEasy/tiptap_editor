@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **Proper i18n.** All texts now live in `languages/<CODE>.php` (EN and DE) instead of a table
+  inside the bundle. Other languages are added by copying a file; missing keys fall back to
+  English. Tooltips that were hard-coded in English (inline code, lists, link, image, emoji,
+  undo/redo, Export) and the error messages of `upload.php` / `resolve_link.php` are
+  translated too. Non-English language files carry `$module_name` and `$module_description`.
 - **Per-template styling of the published page.** `templates/<template>/modules/tiptap_editor/prose.css`
   replaces the module's `prose.css`; `prose_overrides.css` is loaded after whichever
   `prose.css` is active. New helpers `tiptap_prose_stylesheets()` and
@@ -18,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   README's license table.
 
 ### Changed
+- Module description in `info.php`: "TipTap based WYSIWYG-Editor. See README file for details."
 - Toggles are saved without `open` and start closed on the published page; the editor
   still opens them on load.
 - Language and callout colour pickers use the core `wbeSelect` widget when available.

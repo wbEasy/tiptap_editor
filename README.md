@@ -124,8 +124,19 @@ echo WysiwygEditor::render($id, $content, [
 
 The editor mirrors its content into the hidden `<textarea>` on every change, so a
 normal form submit works unchanged and an AJAX save can simply read the form field —
-there is no flush step to call first. The interface language follows `LANGUAGE`
-(German and English are bundled).
+there is no flush step to call first. The interface language follows `LANGUAGE`.
+
+### Languages
+
+Every text the editor shows comes from `languages/<CODE>.php` (`EN.php` and `DE.php`
+are bundled), as one array, `$MOD_TIPTAP`. The language of the page or backend is used;
+keys a language file leaves out fall back to English, and a language with no file at all
+simply shows English. To add a language, copy `EN.php` to e.g. `FR.php`, translate the
+values, and put `$module_name` and `$module_description` at the top of the file — WBCE
+reads those for the module list (see `DE.php`; `EN.php` takes them from `info.php`).
+Nothing in the editor bundle needs to change. `include.php` hands the texts to the editor
+(`WbceTiptap.init({ …, strings: {…} })`); a page that calls `init()` itself without
+`strings` gets the built-in English texts.
 
 ## Rendering the output on the site
 
@@ -179,6 +190,8 @@ theme. See `modules/docs_section/view.php` for the whole thing in context.
 | Path                        | What it is                                              |
 | --------------------------- | ------------------------------------------------------- |
 | `include.php`               | The three entry points, asset loading, editor bootstrap |
+| `texts.php`                 | Loads the texts from `languages/` (English first)       |
+| `languages/*.php`           | All interface texts and error messages, one file per language |
 | `upload.php`                | Paste/drop image endpoint                               |
 | `assets/tiptap.bundle.js`   | The editor itself — the shipped build                   |
 | `assets/editor.css`         | Editor chrome (toolbar, menus, bubble, node views)      |

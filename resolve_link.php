@@ -9,13 +9,14 @@
 
 define('WB_PATH', realpath(dirname(__FILE__) . '/../..'));
 require WB_PATH . '/config.php';
+require_once __DIR__ . '/texts.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 if (empty($_SESSION['USER_ID'])) {
     http_response_code(403);
-    echo json_encode(['error' => 'Not authenticated']);
+    echo json_encode(['error' => tiptap_texts()['err_not_authenticated'] ?? 'Not authenticated']);
     exit;
 }
 

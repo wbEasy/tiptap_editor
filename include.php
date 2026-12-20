@@ -10,6 +10,8 @@ if (count(get_included_files()) === 1) { header('HTTP/1.0 404 Not Found'); exit(
  *                            by another module so multiple modules on one page are safe.
  */
 
+require_once __DIR__ . '/texts.php';
+
 if (!function_exists('tiptap_instance')) {
     function tiptap_instance($name, $id, $content, $width = '100%', $height = '400px', $toolbar = '')
     {
@@ -18,6 +20,9 @@ if (!function_exists('tiptap_instance')) {
         $modUrl    = WB_URL  . '/modules/tiptap_editor/assets';
         $uploadUrl = WB_URL  . '/modules/tiptap_editor/upload.php';
         $lang      = defined('LANGUAGE') ? strtolower(substr(LANGUAGE, 0, 2)) : 'en';
+        // Every interface text, from languages/<LANGUAGE>.php (English where one is missing).
+        // The HEX flags keep the JSON safe inside this inline <script>.
+        $stringsJson = json_encode(tiptap_texts(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         $mediaUrl  = (defined('WB_PATH') && is_dir(WB_PATH . '/modules/elfinder'))
                    ? WB_URL . '/modules/elfinder/ef/elfinder_postmessage.php'
                    : '';
@@ -65,7 +70,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=36"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=37"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .
@@ -102,6 +107,7 @@ if (!function_exists('tiptap_instance')) {
       ftan:       '{$ftanValue}',
       ftanName:   '{$ftanName}',
       lang:       '{$lang}',
+      strings:    {$stringsJson},
       mediaUrl:   '{$mediaUrl}',
     });
   }
