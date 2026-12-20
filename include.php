@@ -65,7 +65,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=34"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=36"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .

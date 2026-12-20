@@ -143,14 +143,7 @@ https://github.com/highlightjs/highlight.js/issues/2277`),le=x,J=C),F===void 0&&
     <button type="button" class="ev-tb-btn" data-cmd="setH2" title="${a.cmd_h2}">${ge.h2}</button>
     <button type="button" class="ev-tb-btn" data-cmd="setH3" title="${a.cmd_h3}">${ge.h3}</button>
     <span class="ev-tb-sep"></span>
-    <button type="button" class="ev-tb-btn" data-cmd="bold"         title="Bold (Ctrl+B)"><b>B</b></button>
-    <button type="button" class="ev-tb-btn" data-cmd="italic"       title="Italic (Ctrl+I)"><i>I</i></button>
-    <button type="button" class="ev-tb-btn" data-cmd="underline"    title="Underline (Ctrl+U)"><u>U</u></button>
-    <button type="button" class="ev-tb-btn" data-cmd="strike"       title="Strikethrough"><s>S</s></button>
-    <button type="button" class="ev-tb-btn" data-cmd="hlPalette"    title="Highlight">${ge.highlight}</button>
-    <button type="button" class="ev-tb-btn" data-cmd="colorPalette" title="Text color">${ge.palette}</button>
     <button type="button" class="ev-tb-btn" data-cmd="code"         title="Inline code">&lt;/&gt;</button>
-    <span class="ev-tb-sep"></span>
     <button type="button" class="ev-tb-btn" data-cmd="bulletList"   title="Bullet list">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -173,10 +166,10 @@ https://github.com/highlightjs/highlight.js/issues/2277`),le=x,J=C),F===void 0&&
     </button>
     <span class="ev-tb-sep"></span>
     <button type="button" class="ev-tb-btn" data-cmd="undo"  title="Undo">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 1,10 7,10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg>
     </button>
     <button type="button" class="ev-tb-btn" data-cmd="redo"  title="Redo">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-.49-4.95"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l4 -4l-4 -4"/><path d="M19 10h-11a4 4 0 1 0 0 8h1"/></svg>
     </button>
   `,d.before(E);let _=kt("div");_.style.display="none",d.after(_),m.innerHTML=`
     <button type="button" class="tt-btn" data-t="addColumnBefore"  title="${a.col_before}">${yt.colBefore}</button>
