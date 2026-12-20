@@ -3,8 +3,8 @@
 ## This module
 
 The TipTap Editor module for WBCE CMS is released under the **GNU General Public
-License, Version 2**, the same license as WBCE CMS itself. The full text is in the
-file `LICENSE` next to this one. That covers everything written for this module: the
+License, Version 2**, the same license as WBCE CMS itself. The full text comes with WBCE CMS and is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. That covers everything written for this module: the
 editor interface and its node views, the stylesheets `editor.css`, `prose.css` and
 `filetree.css`, the scripts `prose.js` and `filetree.js`, the PHP files, and the changes
 and additions made to the editor bundle, among them the code highlighting rules for
