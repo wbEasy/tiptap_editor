@@ -114,6 +114,79 @@ HTML;
     }
 }
 
+/**
+ * The stylesheets that style TipTap content on the published page, in load order.
+ *
+ * A template can take over the styling without touching this module:
+ *
+ *   templates/<template>/modules/tiptap_editor/prose.css
+ *       replaces the module's own prose.css
+ *   templates/<template>/modules/tiptap_editor/prose_overrides.css
+ *       is loaded after the active prose.css (the template's own, or the
+ *       module's when the template has none) and only adds to / overrides it
+ *
+ * "<template>" is the template of the page being shown (TEMPLATE), so each
+ * template can look different. Returns a list of ['url' => ..., 'path' => ...].
+ */
+if (!function_exists('tiptap_prose_stylesheets')) {
+    function tiptap_prose_stylesheets(?string $template = null): array
+    {
+        if ($template === null) {
+            $template = defined('TEMPLATE') ? TEMPLATE
+                      : (defined('DEFAULT_TEMPLATE') ? DEFAULT_TEMPLATE : '');
+        }
+
+        $base = [
+            'path' => WB_PATH . '/modules/tiptap_editor/assets/prose.css',
+            'url'  => WB_URL  . '/modules/tiptap_editor/assets/prose.css',
+        ];
+        $overrides = null;
+
+        // Template names are folder names; refuse anything that is not.
+        if ($template !== '' && preg_match('/^[A-Za-z0-9_.-]+$/', $template) && $template !== '.' && $template !== '..') {
+            $dir = WB_PATH . '/templates/' . $template . '/modules/tiptap_editor/';
+            $url = WB_URL  . '/templates/' . $template . '/modules/tiptap_editor/';
+            if (is_file($dir . 'prose.css')) {
+                $base = ['path' => $dir . 'prose.css', 'url' => $url . 'prose.css'];
+            }
+            if (is_file($dir . 'prose_overrides.css')) {
+                $overrides = ['path' => $dir . 'prose_overrides.css', 'url' => $url . 'prose_overrides.css'];
+            }
+        }
+
+        return $overrides ? [$base, $overrides] : [$base];
+    }
+}
+
+/**
+ * Queue what a page needs to show TipTap content: the prose stylesheet(s) (see
+ * tiptap_prose_stylesheets()) and prose.js. The content itself must sit in an
+ * element with class "wbce-prose". Pass $fileTree = true when the content holds
+ * a file or page tree. Safe to call any number of times.
+ */
+if (!function_exists('tiptap_frontend_assets')) {
+    function tiptap_frontend_assets(bool $fileTree = false): void
+    {
+        static $queued = false, $treeQueued = false;
+        if (!class_exists('I')) {
+            return;
+        }
+        $assets = WB_URL . '/modules/tiptap_editor/assets/';
+        if (!$queued) {
+            $queued = true;
+            foreach (tiptap_prose_stylesheets() as $i => $css) {
+                I::insertCssFile($css['url'], 'head_late', [], $i === 0 ? 'tiptap-prose' : 'tiptap-prose-overrides');
+            }
+            I::insertJsFile($assets . 'prose.js', 'body_late');
+        }
+        if ($fileTree && !$treeQueued) {
+            $treeQueued = true;
+            I::insertCssFile($assets . 'filetree.css');
+            I::insertJsFile($assets . 'filetree.js', 'body_late');
+        }
+    }
+}
+
 if (!function_exists('show_wysiwyg_editor')) {
     function show_wysiwyg_editor($name, $id, $content, $width = '100%', $height = '400px', $toolbar = '')
     {

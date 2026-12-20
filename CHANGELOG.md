@@ -1,0 +1,260 @@
+# TipTap Editor — Changelog
+
+All notable changes to `modules/tiptap_editor` are documented here.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+---
+
+## [Unreleased]
+
+### Added
+- **Per-template styling of the published page.** `templates/<template>/modules/tiptap_editor/prose.css`
+  replaces the module's `prose.css`; `prose_overrides.css` is loaded after whichever
+  `prose.css` is active. New helpers `tiptap_prose_stylesheets()` and
+  `tiptap_frontend_assets()` in `include.php`.
+- Callouts in four colours (green, red, yellow, blue) chosen from a dropdown.
+- Code languages JavaScript and HTT (LayoutParser templates).
+
+### Changed
+- Toggles are saved without `open` and start closed on the published page; the editor
+  still opens them on load.
+- Language and callout colour pickers use the core `wbeSelect` widget when available.
+- No grey placeholder hint inside list items, quotes and toggle bodies.
+
+## [1.0.8] - 2026-09-13
+
+### Changed
+- **No more CDN for frontend highlighting.** `prose.js` used to fetch highlight.js
+  from cdnjs on every published page carrying a code block - an external request,
+  and no colours at all on an installation without internet access, even though
+  the editor's own highlighting has always been part of `tiptap.bundle.js`. It now
+  loads `modules/MarkdownWbce/layout/vendor/hljs/highlight.min.js` (v11.9.0,
+  BSD-3-Clause): MarkdownWbce ships with WBCE and already self-hosts that library,
+  so an installation keeps one copy and one version of it, shared by rendered
+  Markdown documents and TipTap sections alike. An already loaded `window.hljs`
+  wins, so nothing is fetched twice; the URL is derived from `prose.js`'s own
+  `src`; without MarkdownWbce code blocks stay uncoloured, while the language
+  badge and the copy button keep working.
+
+### Added
+- `README.md` - purpose and use cases, the three entry points, frontend
+  rendering, tree syntax, images, stored format, files, author, licences.
+- Module licence stated as GNU GPL2 (`info.php`); the bundled libraries and their
+  own licences are listed in the README.
+
+---
+
+## [1.0.7] — 2026-09-12
+
+### Added
+- **Inline marker `{menulink}`** (`assets/filetree.js`, `assets/filetree.css`): unlike the
+  visibility markers, which set the row's leading icon, an inline marker is replaced by
+  its icon **exactly where it stands** — in the title, before or after it, or inside the
+  comment. Works in FileTree and PageTree alike. The icon is drawn in `currentColor`
+  and sized `1em`, so it takes the colour and size of the surrounding text.
+- **The glyph 🔗 is the same marker as `{menulink}`** — type the emoji and it is
+  replaced by the icon just the same (a trailing U+FE0F variation selector is
+  swallowed too).
+- Markers are driven by an `INLINE_ICONS` registry (token, `viewBox`, path, label and
+  optional `glyph`); the match regex and the glyph lookup are built from it, so another
+  inline icon or alias is one registry entry and nothing else.
+- Text is still written as text nodes only (`writeText()`), never as HTML — tree content
+  cannot inject markup. Folder detection ignores inline markers, so `Partner/ {menulink}`
+  is still recognised as a group.
+
+---
+
+## [1.0.6] — 2026-09-12
+
+### Fixed
+- **PageTree: a space no longer starts a comment** (`assets/filetree.js`). Page titles
+  contain spaces — "Über Mich" was rendered as the page "Über" with the comment "Mich".
+  In a page tree the comment now starts only at an explicit `//`, `#` or `/*`; everything
+  before it is the title, trailing blanks trimmed. FileTree behaviour is unchanged: there
+  the first space after `name.ext` still begins the comment column.
+
+---
+
+## [1.0.4] — 2026-09-12
+
+### Added
+- **Page visibility markers in PageTree blocks** (`assets/filetree.js`,
+  `assets/filetree.css`): a line may carry `{public}`, `{hidden}`, `{private}`,
+  `{registered}` or `{none}` — WBCE's five page states — and the marker sets that
+  row's icon, with the token itself stripped from the rendered name/comment
+  (case-insensitive, anywhere in the line; right after the name reads best).
+  A page **without** a marker renders as `public`, matching the page settings
+  default; a group row (root level, or a name ending in `/`) keeps the PageTree
+  group icon unless it carries a marker of its own, so a whole section can be
+  marked private. The icon also gets the state as its `title` tooltip.
+  Markers are recognised in **page** trees only — in a FileTree `{private}` stays
+  literal text.
+- The icons carry the same artwork and colours as the page settings dropdowns —
+  copied from `include/wbeSelect/icons/<state>.svg` and inlined as data URIs
+  (Iconify wrapper attributes dropped, only `viewBox` + `path` + `fill` kept),
+  like every other icon in this stylesheet. Inlined deliberately rather than
+  referenced: `filetree.css`/`filetree.js` are meant to be vendorable (see
+  `modules/MarkdownWbce/layout/`), a relative path into another component's asset
+  folder would break silently when either copy moves, and `background-image`
+  URLs bypass AssetQueue's cache busting. If those icons are ever restyled,
+  re-copy them into the stylesheet.
+
+---
+
+## [1.0.3] — 2026-09-12
+
+### Added
+- **Live preview for FileTree / PageTree inside the editor** — both nodes now have a
+  node view (`WbceTreeNV` in `assets/tiptap.bundle.js`) instead of rendering as a bare
+  `<pre>`: the rendered tree is shown while the caret is elsewhere, the editable source
+  as soon as the selection enters the block (or while it is still empty). Clicking the
+  preview puts the caret at the start of the source. Both children stay in the DOM —
+  ProseMirror keeps owning its `contentDOM`, only visibility is swapped — and the stored
+  HTML is unchanged (`<pre class="file-tree">` / `<pre class="page-tree">`).
+- **`assets/filetree.js` is now a reusable renderer**: `WbceFileTree.render(text, opts)`
+  returns a detached `.file-tree-container` (used by the node views), and
+  `WbceFileTree.enhance(root)` does the DOM replacement for the frontend. `enhance()`
+  skips anything inside a `.ProseMirror`, since replacing nodes under ProseMirror would
+  corrupt its document mapping.
+- **PageTree is rendered at all** — previously only `pre.file-tree` was ever turned into
+  a visual tree, so a PageTree stayed raw ASCII with a badge everywhere. `enhance()` now
+  handles `pre.page-tree` as well, with its own icons (`icon-page`, `icon-pagegroup` in
+  `assets/filetree.css`); root-level entries and names ending in `/` count as groups.
+- `include.php` loads `filetree.css` / `filetree.js` before the bundle, since the node
+  views call the renderer while painting.
+
+### Changed
+- `modules/docs_section/view.php` and `modify.php` extend their asset gate from
+  `file-tree` to `file-tree || page-tree`, so the frontend renders what the editor shows.
+
+---
+
+## [1.0.2] — 2026-09-12
+
+### Added
+- **Link info in the bubble toolbar** (`assets/tiptap.bundle.js`, `assets/editor.css`):
+  placing the caret inside an existing link now opens the bubble toolbar (previously
+  it only appeared for a non-empty selection) and shows the link's URL plus an
+  **“Link öffnen” / “Open link”** button that opens the target in a new tab.
+  The URL itself is clickable too; long URLs are truncated with the full value in
+  the `title`. With a caret-only selection the bubble shows just the link tools
+  (`.ev-bubble.linkonly`); with text selected it behaves exactly as before, with
+  the link row appended when the selection carries a link mark.
+  The row also carries an edit (pencil) and an unlink button.
+  New language keys: `link_open`, `link_label`, `link_edit`, `link_del`, `link_apply`,
+  `link_remove` (DE/EN).
+- **Link edit panel** replaces `window.prompt()` for setting a link: a small popover
+  (`.ev-linkedit`) with a URL field and **Übernehmen / Entfernen**, opened by the
+  toolbar link button, the bubble's pencil and `Ctrl+K`. Enter applies, Escape closes,
+  a click outside dismisses it; an emptied field removes the link.
+
+### Fixed
+- **Floating overlays were rendered below the admin chrome** (`assets/editor.css`):
+  `wbce_flat_theme` uses `z-index: 2000` for `#sidebararea` and `3000` for
+  `#headerarea`, so every `position: fixed` layer of the editor (bubble toolbar,
+  slash/insert menus, colour pop-ups, table tools, date/emoji pickers, export modal)
+  was partly hidden behind them. They now sit in a `3100`–`3200` band, keeping their
+  previous stacking order among each other.
+- **Bubble toolbar could slide under the sidebar**: the horizontal clamp used the
+  viewport edge (`8px`); it now clamps to the left edge of the editor mount.
+
+---
+
+## [1.0.1] — 2026-08-01
+
+
+### Fixed
+- **Import modal z-index** — raised `.ev-modal` from `z-index: 120` to `300` so the dialog correctly layers above the sticky toolbar (`z-index: 200`).
+- **Sticky toolbar offset — theme-aware** (`include.php`): the JS fallback value for `--ev-sticky-top` is now derived from `DEFAULT_THEME`.  
+  `wbce_flat_theme` → `100px` fallback; all other themes → `-8px` (lets the auto-detection of fixed/sticky body children take over without an incorrect hardcoded offset).
+
+### Changed (assets/prose.css)
+- **Task list — 4-state frontend rendering** replaces the old single-checkbox style:
+  - `todo` — empty white box with gray border
+  - `doing` — blue box (`#ddf4ff`) with ▶ icon; text unchanged
+  - `done` — green box (`#dafbe1`) with ✓ icon; text struck through, muted (`#636c76`)
+  - `cancelled` — light-gray box with ✕ icon; text struck through, softer gray (`#8c959f`)
+  - Native `<input type="checkbox">` hidden (`display: none`); state shown via `label > span` and `::before` pseudo-element; `pointer-events: none` throughout so the indicators are read-only on the frontend.
+
+---
+
+## [1.0.0] — 2026-07-22 (initial release)
+
+### Core editor (`assets/tiptap.bundle.js`, `assets/editor.css`)
+
+Built on **TipTap 2.27.2** with the following capabilities:
+
+**Inline formatting**
+- Bold, Italic, Underline, Strikethrough, Inline code
+- Link (Ctrl+K, with autolink and link-on-paste)
+- Text colour and highlight colour via palette popover
+- Bubble toolbar on text selection for quick formatting
+
+**Block types**
+- Headings H1–H3, Normal text
+- Bullet list, Ordered list
+- Task list with **4 states**: `todo [ ]` · `doing [▶]` · `done [✓]` · `cancelled [✕]`  
+  (click the checkbox in the editor to cycle states; supports nested sub-tasks via drag)
+- Blockquote
+- Code block with syntax highlighting via **lowlight** (registered languages: `plaintext`, `html`, `xml`, `css`, `php`, `sql`, `twig`, `ini`, `json`)
+- Horizontal divider
+- Table with floating toolbar (add/remove/move rows & columns, merge cells, cell background colour)
+- Callout block
+- DateTime chip (inline date+time node, click to edit)
+- Toggle / collapsible block
+- FileTree (renders a visual file-system tree from plain-text notation)
+- PageTree (renders WBCE page hierarchy)
+- Image (upload to `upload.php`, paste URL, or pick from elfinder media gallery)
+
+**Slash commands & menus**
+- `/` slash menu — filterable list of all block types
+- `+` insert menu — same list accessible from the toolbar
+- Keyboard shortcuts displayed in slash menu hints
+
+**History**
+- Undo / Redo buttons and keyboard shortcuts (Ctrl+Z / Ctrl+Y)
+
+**Import / Export**
+- Export as raw HTML or Markdown (copy or download)
+- Import modal — paste HTML or Markdown, or drop a `.html` / `.md` file
+
+**Sticky toolbar**
+- `position: sticky` with `top: var(--ev-sticky-top, 0px)` so the toolbar stays visible when scrolling
+- `--ev-sticky-top` set by JS at DOMContentLoaded by measuring the tallest fixed/sticky direct child of `<body>` (typically the WBCE admin navigation bar)
+
+**Image upload**
+- `upload.php` — FTAN-authenticated upload endpoint; returns JSON `{url}` or `{error}`
+- Supports elfinder postMessage bridge for media gallery selection
+
+**Emoji picker** — Unicode emoji insertion via toolbar button (☺) and `/emoji` slash command.
+ - 11 browsable categories: Smileys, Gestures, Hearts, Symbols, Objects, Nature, Food, Travel, Activities, Arrows, Numbers
+ - Keyword search across all categories
+ - 7 "Zuletzt verwendet" slots persisted in `localStorage` (`ev-emoji-recent`); updated on every insert
+ - Scrollable category area (220 px max-height) with thin scrollbar
+ - Follows the existing picker pattern (`place()`, outside-click close, `editor.chain().focus().insertContent()`)
+
+
+**WBCE integration**
+- `include.php` exports `tiptap_instance()` and `show_wysiwyg_editor()` (WBCE WYSIWYG contract)
+- Also registers `tiptap_editor_wysiwyg_render()` for the `WysiwygEditor` dispatcher
+- elfinder media picker uses `elfinder_postmessage.php` (shared with PlainMDE, not the CKEditor-specific bridge)
+- Hidden `<textarea>` kept in sync on every editor change — no manual flush needed for AJAX saves
+
+### Frontend prose styles (`assets/prose.css`)
+
+Scoped to `.wbce-prose` — a wrapper applied by `docs_section` and other modules on the frontend:
+
+- GitHub-inspired typography (headings with border-bottom, paragraphs, inline code, links)
+- Syntax highlighting colours for code blocks (via hljs classes — matches the editor theme exactly)
+- Code block controls: floating language badge + copy button (appears on hover, clipboard API with `execCommand` fallback)
+- Blockquote, HR, table, toggle/details, callout, DateTime chip
+- FileTree and PageTree pixel-grid resets (prevents `prose.css` list margins from breaking connector lines)
+
+### Frontend JS (`assets/prose.js`, `assets/filetree.js`)
+
+- `prose.js` — loads highlight.js from cdnjs on demand (only when non-plaintext code blocks exist), injects language badge and copy button
+- `filetree.js` — converts `<pre class="file-tree">` blocks into an interactive visual tree:
+  - Multi-segment folder paths (`modules/my_lib/`) parsed as one unit
+  - Comment requires at least one space before it (space-before-comment rule)
+  - Folders rendered **bold** (`tree-name--folder`)
+  - Connector lines maintained on a strict 24 px grid
