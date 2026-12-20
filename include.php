@@ -43,6 +43,13 @@ if (!function_exists('tiptap_instance')) {
 
         if (!$assetsLoaded) {
             $assetsLoaded = true;
+            // The core's link dialog (page tree, module items, mail, phone, media).
+            // Optional: without it — or on a page that never prints the asset
+            // queue — the bundle falls back to its own one-field URL popup.
+            if (class_exists('I') && method_exists('I', 'loadPlugin')
+                && defined('WB_PATH') && is_file(WB_PATH . '/include/LinkWidget/plugin.php')) {
+                I::loadPlugin('include/LinkWidget');
+            }
             echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
             echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
@@ -52,7 +59,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=22"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=25"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .
