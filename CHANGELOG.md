@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2026-12-20
 
 ### Added
 - **`precheck.php`**: the installer now refuses the module on WBCE older than 1.7.0, PHP older
@@ -27,6 +27,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   README's license table.
 
 ### Changed
+- Main toolbar: the bold, italic, underline, strike, highlight and text-colour buttons are
+  gone (they are in the inline toolbar); new undo/redo icons.
+- `LICENSE.md` lists the module's and all bundled components' licenses; the separate `LICENSE`
+  file is removed (the GPL v2 text comes with WBCE CMS).
 - Module description in `info.php`: "TipTap based WYSIWYG-Editor. See README file for details."
 - Toggles are saved without `open` and start closed on the published page; the editor
   still opens them on load.
