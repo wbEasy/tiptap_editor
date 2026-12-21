@@ -62,13 +62,19 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/LinkWidget/plugin.php')) {
                 I::loadPlugin('include/LinkWidget');
             }
+            // The core's modal (the image dialog: alt, title, caption). Optional: without it the
+            // dialog opens with the editor's own fallback handling.
+            if (class_exists('I') && method_exists('I', 'loadPlugin')
+                && defined('WB_PATH') && is_file(WB_PATH . '/include/micromodal/plugin.json')) {
+                I::loadPlugin('include/micromodal');
+            }
             // The core's select widget — used for the code language and the callout
             // colour pickers. Optional: without it they stay plain <select>s.
             if (class_exists('I') && method_exists('I', 'loadPlugin')
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=33">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=34">' . "\n";
             echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
             echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
             // filetree.css/js render the FileTree/PageTree node views' live
@@ -77,7 +83,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=42"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=44"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .

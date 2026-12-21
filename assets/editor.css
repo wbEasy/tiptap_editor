@@ -467,8 +467,35 @@
 }
 .ev-le-apply:hover { background: var(--ev-accent); color: #fff; }
 
+/* ---- Image: edit button, caption, and the edit dialog ---- */
+.ev-img-box { position: relative; display: block; line-height: 0; }
+.ev-img-edit {
+  position: absolute; top: 8px; right: 8px; z-index: 10; width: 28px; height: 28px; padding: 0;
+  display: grid; place-items: center; border: none; border-radius: 7px; cursor: pointer;
+  background: rgba(0,0,0,.62); color: #fff; opacity: 0; transition: opacity .15s;
+}
+.ev-img-edit:hover { background: rgba(0,0,0,.85); }
+.ev-img-wrap:hover .ev-img-edit,
+.ev-img-wrap.ProseMirror-selectednode .ev-img-edit { opacity: 1; }
+/* the caption wraps at the width of the picture and never widens it */
+.ev-img-caption { width: 0; min-width: 100%; box-sizing: border-box; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ev-muted); cursor: default; }
+.ev-img-caption:empty { display: none; }
+.ev-imd-hint { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--ws-muted, #6b7280); }
+.ev-imd-tools { display: flex; gap: 4px; margin-bottom: 4px; }
+.ev-imd-tools button {
+  width: 30px; height: 28px; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
+  background: var(--ws-surface, #fff); color: var(--ws-text, #1f2328); cursor: pointer; font-size: 14px; line-height: 1;
+}
+.ev-imd-tools button:hover { background: var(--ws-border, #eaeef2); }
+.ev-imd-cap {
+  min-height: 72px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; outline: none;
+  border: 1px solid var(--ws-border, #d0d7de); background: var(--ws-bg, #fff); color: var(--ws-text, #1f2328);
+  font-size: 16px; line-height: 1.5;
+}
+.ev-imd-cap:focus { border-color: var(--ws-accent, #00a82d); box-shadow: 0 0 0 2px var(--ws-accent-subtle, rgba(0,168,45,.18)); }
+
 /* ---- Linked image: the target is shown at the bottom left (not stored) ---- */
-.ev-img-wrap[data-href]::before {
+.ev-img-wrap[data-href] .ev-img-box::before {
   content: "\1F517  " attr(data-href); position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 60px);
   padding: 3px 8px; font: 500 11px/1.4 var(--ev-font); color: #fff; background: rgba(0,0,0,.62);
   border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; z-index: 5;

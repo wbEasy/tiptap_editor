@@ -100,6 +100,12 @@ response is the public URL.
 If `modules/elfinder` is installed, the image button opens the elFinder picker through
 `ef/elfinder_postmessage.php`; without it, the button falls back to asking for a URL.
 
+### Alt, title and caption
+
+The pencil button on an image (or Ctrl+Alt+I) opens a dialog for the alternative text, the title and a
+caption with bold/italic. A caption turns the image into
+`<figure class="ev-figure"><img …><figcaption>…</figcaption></figure>`; without one it stays a plain `<img>`.
+
 ## What gets stored
 
 Plain HTML — `<h2>`, `<pre><code class="language-php">`, `<pre class="file-tree">`,

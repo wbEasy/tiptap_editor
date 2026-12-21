@@ -7,6 +7,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added (images)
+- **Alt, title and caption for images.** A pencil button on every image (and Ctrl+Alt+I on a selected one)
+  opens a MicroModal dialog (`include/micromodal`, same look as the link dialog) with *Alternative text*,
+  *Title* and *Description*. The description is a caption under the picture with **bold** and *italic*
+  (Enter = line break, Ctrl+Enter = apply). It is stored as
+  `<figure class="ev-figure"><img alt title><figcaption>…</figcaption></figure>`; a linked image keeps its
+  link inside the figure (`<figure><a><img></a><figcaption>`). Without a caption the image stays a plain
+  `<img>` as before, so existing content is unchanged. The caption is shown under the image in the editor,
+  `prose.css` styles it in the frontend (as wide as the picture, wraps at that width), and the Markdown
+  export writes `![alt](src "title")` plus the caption as a line below.
+
 ### Fixed
 - **Link dialog fields are no longer lost.** The inline-style field of the LinkWidget was switched off and the
   link mark had no `style` attribute; editing a link dropped its style. Links now keep href, target, rel,

@@ -353,6 +353,23 @@
 }
 
 /* ── Images ───────────────────────────────────────────────────────────────── */
+.wbce-prose figure.ev-figure {
+  margin: 0 0 1em;
+  width: fit-content;          /* as wide as the picture ... */
+  max-width: 100%;
+}
+.wbce-prose figure.ev-figure > img,
+.wbce-prose figure.ev-figure > a { margin: 0; }
+.wbce-prose figure.ev-figure > figcaption {
+  width: 0;                    /* ... so the text wraps at that width and never widens it */
+  min-width: 100%;
+  box-sizing: border-box;
+  margin: 0.4em 0 0;
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: var(--wbce-caption-color, #59636e);
+}
+
 .wbce-prose img {
   max-width: 100%;
   height: auto;
