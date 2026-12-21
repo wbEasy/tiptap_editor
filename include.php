@@ -74,7 +74,14 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=36">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=38">' . "\n";
+            // Code in the editor uses the same font as on the published page (see
+            // tiptap_frontend_assets()); without the CodeMirror_Config module the stack falls back.
+            $codeFont = '/modules/CodeMirror_Config/codemirror/fonts/Proggy.woff';
+            if (defined('WB_PATH') && is_file(WB_PATH . $codeFont)) {
+                echo '<style>@font-face{font-family:"Proggy";src:url("' . WB_URL . $codeFont . '") format("woff");'
+                   . 'font-weight:400;font-display:swap}</style>' . "\n";
+            }
             echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
             echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
             // filetree.css/js render the FileTree/PageTree node views' live
@@ -83,7 +90,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=47"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=48"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .

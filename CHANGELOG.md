@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- The `</>` button in the main toolbar now turns the current block into a code block
+  (and back). Inline code stays available in the selection toolbar and via Ctrl+E.
+
+- Code in the editor uses the same font and size as the published page (Proggy, when
+  the CodeMirror_Config module is installed).
+
+### Fixed
+
+- The "Code …" hint of an empty code block sits at the caret instead of in the top
+  left corner of the box.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
