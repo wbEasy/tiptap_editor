@@ -30,6 +30,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - On the published page the copy button of a code block now sits on the same line as the language badge
   (same top and height) instead of above it.
 
+### Added (toggles)
+- **Toggle: open on load, and removable.** Each toggle has a checkbox in its title bar (stored as `open` on
+  `<details>`: the toggle starts open on the page) and a remove button (asks first when the toggle holds
+  text; Ctrl+Z restores it). Until now a toggle could not be deleted at all. Texts in `EN.php` / `DE.php`.
+
 ### Changed
 - **Code font on the published page.** `tiptap_frontend_assets()` queues `Proggy.woff` of the
   CodeMirror_Config module through `I::insertFont()` (AssetQueue writes the self-hosted `@font-face`; nothing

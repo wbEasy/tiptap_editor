@@ -68,7 +68,7 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=32">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=33">' . "\n";
             echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
             echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
             // filetree.css/js render the FileTree/PageTree node views' live
@@ -77,7 +77,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=40"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=42"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .

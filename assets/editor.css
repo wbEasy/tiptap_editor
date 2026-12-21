@@ -294,12 +294,21 @@
 .ev-prose .ev-toggle[data-open="true"] .ev-toggle-arrow::before { transform: rotate(90deg); }
 .ev-prose .ev-toggle-content > summary {
   display: block; list-style: none; font-weight: 600; cursor: text; outline: none;
-  padding: 8px 12px 8px 34px; min-height: 22px; background: #f3f5f7;
+  padding: 8px 72px 8px 34px; min-height: 22px; background: #f3f5f7;
 }
 .ev-prose .ev-toggle-content > summary::-webkit-details-marker { display: none; }
 .ev-prose .ev-toggle[data-open="false"] .ev-toggle-body { display: none; }
 .ev-prose .ev-toggle-body { padding: 8px 12px 8px 34px; border-top: 1px solid var(--ev-border); }
 .ev-prose .ev-toggle-body > * { margin: 3px 0; }
+/* open-on-load checkbox and remove button, at the right of the title bar */
+.ev-prose .ev-toggle-tools { position: absolute; top: 0; right: 10px; height: 38px; z-index: 3; display: flex; align-items: center; gap: 10px; } /* height = the title bar, set by the bundle */
+.ev-prose .ev-toggle-opt { display: grid; place-items: center; width: 22px; height: 22px; cursor: pointer; }
+.ev-prose .ev-toggle-opt input { width: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: var(--ev-accent); }
+.ev-prose .ev-toggle-del {
+  width: 22px; height: 22px; padding: 0; border: none; border-radius: 6px; background: transparent;
+  color: var(--ev-muted); font-size: 14px; line-height: 1; cursor: pointer; opacity: .65;
+}
+.ev-prose .ev-toggle-del:hover { background: #fdecea; color: #c0392b; opacity: 1; }
 
 /* ---- Image ---- */
 .ev-prose img { max-width: 100%; height: auto; border-radius: 8px; display: block; }
