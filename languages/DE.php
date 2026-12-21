@@ -138,6 +138,7 @@ $MOD_TIPTAP = [
     'img_caption'           => 'Beschreibung (Bildunterschrift unter dem Bild)',
     'img_bold'              => 'Fett',
     'img_italic'            => 'Kursiv',
+    'img_code'              => 'Code (Variable, Dateiname)',
     'img_save'              => 'Übernehmen',
     'img_cancel'            => 'Abbrechen',
     'tb_image'              => 'Bild einfügen',

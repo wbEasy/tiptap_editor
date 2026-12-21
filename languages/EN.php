@@ -136,6 +136,7 @@ $MOD_TIPTAP = [
     'img_caption'           => 'Description (caption below the image)',
     'img_bold'              => 'Bold',
     'img_italic'            => 'Italic',
+    'img_code'              => 'Code (variable, file name)',
     'img_save'              => 'Apply',
     'img_cancel'            => 'Cancel',
     'tb_emoji'              => 'Emoji',
