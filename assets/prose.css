@@ -53,6 +53,11 @@
 .wbce-prose h5 { font-size: 0.875em; }
 .wbce-prose h6 { font-size: 0.85em; color: #636c76; }
 
+/* ── Anchors ──────────────────────────────────────────────────────────────── */
+/* A block with an id is a link target (#id). A sticky header would cover it:
+   set --wbce-anchor-offset on .wbce-prose (or :root) to the header's height. */
+.wbce-prose [id] { scroll-margin-top: var(--wbce-anchor-offset, 5rem); }
+
 /* ── Paragraph ────────────────────────────────────────────────────────────── */
 .wbce-prose p {
   margin-top: 0;

@@ -46,6 +46,18 @@ link, `Ctrl+B/I/U` do the obvious.
   typing `## ` in the editor does not turn into a heading. 
 
 
+## Anchors
+
+The anchor button (⚓ next to the link button, or `/anchor` in the insert menu) gives the
+block at the caret an `id`, so a link such as `#installation` — or `[pagelink:9]#installation`
+from another page — jumps straight to it. The popover suggests a name made from the text
+(umlauts transliterated), checks it (letters, digits, `-` and `_`, starting with a letter) and
+refuses a name already used in the same text. Copy link puts `#name` on the clipboard.
+Headings 1–3, paragraphs, quotes, callouts, toggles, code blocks and tables can carry an anchor;
+the editor shows the name as a small `# name` badge (not stored). A copied block that brings
+an id already in use loses it. On the site, `prose.css` sets `scroll-margin-top` for every
+`id` inside `.wbce-prose` — set `--wbce-anchor-offset` to the height of a sticky header.
+
 ## FileTree and PageTree
 
 Two block types render an ASCII tree as a real tree. In the editor they show the

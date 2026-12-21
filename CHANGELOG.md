@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Anchors.** Toolbar button, `/anchor` insert-menu entry and popover (suggested name, validation,
+  duplicate check, copy `#name`, remove) set an `id` on headings 1–3, paragraphs, quotes, callouts,
+  toggles, code blocks and tables. Duplicate ids (paste, copy) are removed automatically.
+  The editor shows `# name` next to anchored blocks. `prose.css`: `scroll-margin-top` via
+  `--wbce-anchor-offset` for linking under a sticky header. Texts in `EN.php` / `DE.php`.
+
+---
+
 ## [1.1.0] - 2026-12-20
 
 ### Added
