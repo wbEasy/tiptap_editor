@@ -103,7 +103,43 @@
     pre.appendChild(btn);
   }
 
+  // HTT (LayoutParser templates) is not part of highlight.js. The editor bundle
+  // carries its own definition; this is the same set of rules for the published
+  // page: template comments, tags, variables with filters, and everything in
+  // between highlighted as HTML. Registered once, only if nobody else did.
+  function registerHtt(hljs) {
+    if (!hljs || hljs.getLanguage('htt')) return;
+    hljs.registerLanguage('htt', function () {
+      return {
+        name: 'HTT',
+        subLanguage: 'xml',
+        contains: [
+          { className: 'comment', begin: /\{#/, end: /#\}/, relevance: 10 },
+          {
+            className: 'template-tag',
+            begin: /\{\/?(?:if|ifnot|foreach|switch|else|elseif|case|default|partial|include)\b/,
+            end: /\}/,
+            relevance: 10
+          },
+          {
+            className: 'template-variable',
+            begin: /\[(?=[A-Z_][A-Z0-9_.]*(?:\||\]))/,
+            end: /\]/,
+            relevance: 10,
+            contains: [
+              { className: 'operator', begin: /\|/ },
+              { className: 'built_in', begin: /(?<=\|)[a-z][a-z0-9_-]*/ },
+              { className: 'string', begin: /"[^"]*"/ },
+              { className: 'variable', begin: /[A-Z_][A-Z0-9_.]*/ }
+            ]
+          }
+        ]
+      };
+    });
+  }
+
   function applyHighlight() {
+    registerHtt(window.hljs);
     document.querySelectorAll('.wbce-prose pre code[class*="language-"]').forEach(function (el) {
       if (!el.dataset.highlighted) {
         window.hljs.highlightElement(el);
