@@ -68,7 +68,7 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=31">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=32">' . "\n";
             echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
             echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
             // filetree.css/js render the FileTree/PageTree node views' live
@@ -77,7 +77,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=38"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=40"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .
@@ -191,6 +191,13 @@ if (!function_exists('tiptap_frontend_assets')) {
                 I::insertCssFile($css['url'], 'head_late', [], $i === 0 ? 'tiptap-prose' : 'tiptap-prose-overrides');
             }
             I::insertJsFile($assets . 'prose.js', 'body_late');
+            // Code in the published text uses the font of the CodeMirror_Config module (when it is
+            // installed). AssetQueue writes the @font-face (self-hosted, nothing is fetched elsewhere);
+            // prose.css puts the family first in its monospace stack.
+            $codeFont = '/modules/CodeMirror_Config/codemirror/fonts/Proggy.woff';
+            if (is_file(WB_PATH . $codeFont)) {
+                I::insertFont(WB_URL . $codeFont, ['family' => 'Proggy', 'weight' => '400', 'display' => 'swap']);
+            }
         }
         if ($fileTree && !$treeQueued) {
             $treeQueued = true;

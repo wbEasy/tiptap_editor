@@ -7,6 +7,36 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Link dialog fields are no longer lost.** The inline-style field of the LinkWidget was switched off and the
+  link mark had no `style` attribute; editing a link dropped its style. Links now keep href, target, rel,
+  class, title and style; a linked image keeps the same fields (`<a class="…" title="…" style="…"><img></a>`).
+- **Images can be linked.** An image is a block, so the link mark could not reach it: Ctrl+K / the link
+  button did nothing on a selected image. The image now carries `href`, `target` and `rel` of its own and
+  is stored as `<a href="…"><img …></a>` (existing linked images are read back correctly). The link
+  popover (or the LinkWidget page picker, where available) opens for a selected image; a linked image
+  shows its target at the bottom left in the editor. Markdown export writes `[![alt](src)](href)`.
+- **Code blocks on the published page were unreadable in some templates.** `prose.css` made the code box
+  light but never set a text colour, so it inherited one from the template. A template that styles `pre`
+  as a dark box (light text) left everything highlight.js does not colour — operators, punctuation,
+  a whole block of an unknown language — almost invisible. `.wbce-prose pre` now sets its own colour.
+- **HTT code blocks were not highlighted on the published page.** The language exists in the editor bundle
+  but not in the highlight.js copy that `prose.js` loads from MarkdownWbce. `prose.js` now registers `htt`
+  (template comments, tags, variables with filters; the HTML in between as `xml`) unless a definition is
+  already present. Template variables inside HTML attribute values are coloured more coarsely than in
+  the editor.
+
+### Changed
+- On the published page the copy button of a code block now sits on the same line as the language badge
+  (same top and height) instead of above it.
+
+### Changed
+- **Code font on the published page.** `tiptap_frontend_assets()` queues `Proggy.woff` of the
+  CodeMirror_Config module through `I::insertFont()` (AssetQueue writes the self-hosted `@font-face`; nothing
+  is skipped when that module is missing). `prose.css` puts it first in the code stack for inline code and
+  code blocks, via `--wbce-code-font`, which a template can override. `pre code` now inherits the
+  block's font even where a template styles bare `code`.
+
 ### Added
 - **Anchors.** Toolbar button, `/anchor` insert-menu entry and popover (suggested name, validation,
   duplicate check, copy `#name`, remove) set an `id` on headings 1–3, paragraphs, quotes, callouts,
