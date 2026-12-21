@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   link inside the figure (`<figure><a><img></a><figcaption>`). Without a caption the image stays a plain
   `<img>` as before, so existing content is unchanged. The caption is shown under the image in the editor,
   `prose.css` styles it on the published page (as wide as the picture, wraps at that width), and the
-  Markdown export writes `![alt](src "title")` plus the caption as a line below (code as backticks).
+  Markdown export writes `![](src)` (alt text and title are not exported) plus the caption as a line below (code as backticks).
 - **Anchors.** Toolbar button, `/anchor` insert-menu entry and popover (suggested name, validation,
   duplicate check, copy `#name`, remove) set an `id` on headings 1–3, paragraphs, quotes, callouts,
   toggles, code blocks and tables. Duplicate ids (paste, copy) are removed automatically.
@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   button did nothing on a selected image. The image now carries `href`, `target` and `rel` of its own and
   is stored as `<a href="…"><img …></a>` (existing linked images are read back correctly). The link
   popover (or the LinkWidget page picker, where available) opens for a selected image; a linked image
-  shows its target at the bottom left in the editor. Markdown export writes `[![alt](src)](href)`.
+  shows its target at the bottom left in the editor. Markdown export writes `[![](src)](href)`.
 - **Toggle: open on load, and removable.** Each toggle has a checkbox in its title bar (stored as `open` on
   `<details>`: the toggle starts open on the page) and a remove button (asks first when the toggle holds
   text; Ctrl+Z restores it). Until now a toggle could not be deleted at all.

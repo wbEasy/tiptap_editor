@@ -125,7 +125,7 @@ https://github.com/highlightjs/highlight.js/issues/2277`),le=x,J=C),F===void 0&&
 `;case"horizontalRule":return`---
 
 `;case"codeBlock":{let e=t.attrs&&t.attrs.language||"";return"```"+(e==="plaintext"?"":e)+`
-`+oc(t)+"\n```\n\n"}case"fileTree":return"```fileTree\n"+oc(t)+"\n```\n\n";case"pageTree":return"```pageTree\n"+oc(t)+"\n```\n\n";case"image":{let a=t.attrs||{},e="!["+(a.alt||"")+"]("+(a.src||"")+(a.title?' "'+String(a.title).replace(/"/g,"&quot;")+'"':"")+")",r=a.href?"["+e+"]("+a.href+")":e;return a.caption&&(r+="\n\n"+Lcapmd(a.caption)),r+"\n\n"}case"toggle":{let e=t.content&&t.content[0]&&t.content[0].content?nr(t.content[0].content):"",n=t.content&&t.content[1]?sc(t.content[1].content||[]).trim():"";return`<details>
+`+oc(t)+"\n```\n\n"}case"fileTree":return"```fileTree\n"+oc(t)+"\n```\n\n";case"pageTree":return"```pageTree\n"+oc(t)+"\n```\n\n";case"image":{let a=t.attrs||{},e="![]("+(a.src||"")+")",r=a.href?"["+e+"]("+a.href+")":e;return a.caption&&(r+="\n\n"+Lcapmd(a.caption)),r+"\n\n"}case"toggle":{let e=t.content&&t.content[0]&&t.content[0].content?nr(t.content[0].content):"",n=t.content&&t.content[1]?sc(t.content[1].content||[]).trim():"";return`<details>
 <summary>`+e+`</summary>
 
 `+n+`
