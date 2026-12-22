@@ -88,6 +88,7 @@ contain spaces, a comment there starts only at `//`, `#` or `/*`.
 | --------------------------------------------------------- | ---- | ------------------------------------------- |
 | `{public}` `{hidden}` `{private}` `{registered}` `{none}` | page | sets the row icon to that visibility state  |
 | `{menulink}` or the glyph 🔗                               | both | inserts a link icon exactly where it stands |
+| `{DE}` `{EN}` … (upper case)                            | both | shows that flag at the end of the row       |
 
 Every row is a page and shows its visibility, `public` without a marker. A row with
 subpages, or with a name ending in `/`, is set in bold. Pages on the top level are

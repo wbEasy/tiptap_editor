@@ -56,6 +56,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   else a file (`LICENSE`, `README`).
 - A page tree indented with spaces or tabs gets connector lines.
 - The menu-link icon in trees is orange.
+- `{DE}`, `{EN}` … in a tree show the flag from `/languages/` at the end of the row.
 - Top-level pages of a page tree are bold only when they have subpages.
 - In page trees every row, subpages or not, has the icon of its visibility; the separate
   group icon is gone. PageTree has a new symbol in the menus and on its source view.

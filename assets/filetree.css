@@ -247,6 +247,19 @@
 }
 .tree-inline-icon--menulink { color: #fa8311; }
 
+/* Language flags — {DE}, {EN} …: at the right end of the row */
+.tree-flags { display: flex; gap: 4px; margin-left: auto; padding-left: 16px; }
+.file-tree-container .tree-flag {
+    width: 18px;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px rgba(127, 127, 127, .35);
+    object-fit: cover;
+}
+
 .treeview-copy-btn {
     position: absolute;
     top: 12px;

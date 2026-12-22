@@ -16,6 +16,7 @@
  *
  * Inline markers work in both kinds and are replaced where they stand:
  *            {menulink} or the glyph 🔗 — see INLINE_ICONS.
+ *            {DE}, {EN} … put a language flag at the end of the row — see FLAG_RE.
  *
  * enhance() skips anything inside a .ProseMirror: there the node views own the
  * DOM and replacing nodes underneath ProseMirror would corrupt its mapping.
@@ -55,6 +56,17 @@
     // knows for a page. Recognised in page trees only; stripped before the
     // name/comment split, so it never shows up as text.
     var STATUS_RE = /\s*\{(public|hidden|private|registered|none)\}/i;
+
+    /* Language flags: {DE}, {EN} … (upper case only) put the flag of that language
+     * at the end of the row, in both tree kinds. The codes are the ones WBCE ships
+     * in /languages/; anything else in braces, such as {TP} or {ID}, stays text. */
+    var FLAG_RE = /\s*\{(BG|CA|CS|DA|DE|EN|ES|ET|FI|FR|GR|HR|HU|IT|LV|NL|NO|PL|PT|RU|SK|SV|TR)\}/g;
+    // /languages/ of this installation, found from the address of this script
+    var FLAG_BASE = (function () {
+        var src  = document.currentScript ? document.currentScript.src : '';
+        var root = src.replace(/(\/templates\/[^\/]+)?\/modules\/tiptap_editor\/.*$/, '');
+        return root !== src ? root + '/languages/' : '';
+    }());
 
     /* Inline icons: a marker is replaced by an icon AT ITS POSITION in the text,
      * unlike the visibility markers above, which set the row's leading icon and
@@ -259,6 +271,15 @@
                 });
             }
 
+            var flags = [];
+            if (FLAG_BASE) {
+                contentPart = contentPart.replace(FLAG_RE, function (m, code) {
+                    flags.push(code);
+                    return '';
+                });
+                if (flags.length) contentPart = contentPart.replace(/^\s+/, '');
+            }
+
             var node = classify(contentPart, kind, holds);
 
             // A page tree has no real root: the top level is bold only where it
@@ -290,6 +311,20 @@
                 commentSpan.className = 'tree-comment';
                 writeText(commentSpan, node.comment);
                 li.appendChild(commentSpan);
+            }
+
+            if (flags.length) {
+                var flagSpan = document.createElement('span');
+                flagSpan.className = 'tree-flags';
+                flags.forEach(function (code) {
+                    var img = document.createElement('img');
+                    img.className = 'tree-flag';
+                    img.src   = FLAG_BASE + code + '.svg';
+                    img.alt   = code;
+                    img.title = code;
+                    flagSpan.appendChild(img);
+                });
+                li.appendChild(flagSpan);
             }
 
             rootUl.appendChild(li);
