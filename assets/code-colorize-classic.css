@@ -1,0 +1,54 @@
+/* code-colorize-classic.css — the syntax colours TipTap used up to 1.4.0
+ * A template switches them on with an empty file
+ *   templates/<template>/modules/tiptap_editor/code-colorize-classic
+ * They are loaded on top of code-colorize.css. The :not(#_) lets them outrank the module's rules for single languages.
+ *
+ * @package      tiptap_editor
+ * @link         https://github.com/wbEasy/tiptap_editor
+ */
+
+/* ── Editor (editor) ───────────────────────────────────────────── */
+/* highlight.js — light theme */
+.ev-prose:not(#_) [class*="hljs-"] { color: inherit; font-style: normal; font-weight: inherit; }
+.ev-prose:not(#_) .hljs-comment, .ev-prose:not(#_) .hljs-quote                                          { color: #8a9097; font-style: italic; }
+.ev-prose:not(#_) .hljs-keyword, .ev-prose:not(#_) .hljs-selector-tag,
+.ev-prose:not(#_) .hljs-built_in, .ev-prose:not(#_) .hljs-name, .ev-prose:not(#_) .hljs-tag                    { color: #c026d3; }
+.ev-prose:not(#_) .hljs-string,  .ev-prose:not(#_) .hljs-attr,
+.ev-prose:not(#_) .hljs-symbol,  .ev-prose:not(#_) .hljs-bullet, .ev-prose:not(#_) .hljs-template-tag          { color: #018a26; }
+.ev-prose:not(#_) .hljs-number,  .ev-prose:not(#_) .hljs-literal,
+.ev-prose:not(#_) .hljs-variable,.ev-prose:not(#_) .hljs-template-variable                              { color: #b45309; }
+.ev-prose:not(#_) .hljs-title,   .ev-prose:not(#_) .hljs-section                                        { color: #1d6fd6; }
+.ev-prose:not(#_) .hljs-attribute                                                                { color: #7c3aed; }
+.ev-prose:not(#_) .hljs-type,    .ev-prose:not(#_) .hljs-selector-id, .ev-prose:not(#_) .hljs-selector-class   { color: #0f766e; }
+.ev-prose:not(#_) .hljs-meta                                                                     { color: #9098a0; }
+
+/* ── Published page (published page) ─────────────────────────────────── */
+/* syntax colours — the editor's scheme */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) [class*="hljs-"] { color: inherit; font-style: normal; font-weight: inherit; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-comment,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-quote             { color: #8a9097; font-style: italic; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-keyword,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-selector-tag,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-built_in,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-name,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-tag               { color: #c026d3; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-string,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-attr,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-symbol,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-bullet,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-template-tag      { color: #018a26; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-number,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-literal,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-variable,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-template-variable { color: #b45309; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-title,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-section           { color: #1d6fd6; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-attribute         { color: #7c3aed; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-type,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-selector-id,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-selector-class    { color: #0f766e; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-meta              { color: #9098a0; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-addition          { color: #116329; background: #dafbe1; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-deletion          { color: #82071e; background: #ffebe9; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-emphasis          { font-style: italic; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre):not(#_) .hljs-strong            { font-weight: 600; }

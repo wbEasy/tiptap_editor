@@ -5,6 +5,46 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Link previews: a web link can be a large card, a compact card, a link with the page's
+  title or a plain address, and can be switched at any time. An address pasted into an
+  empty line becomes a large card; YouTube videos play in place after a click.
+- Posts on X become a text card with author and text (through X's oEmbed service).
+- `unfurl.php` reads title, description and picture of a page, guarded against requests
+  to internal addresses. Preview pictures are copied to `media/unfurl/`.
+- Callouts, toggles, task lists, figures, date chips, trees, code blocks and link cards
+  get their styles and scripts on the published page by themselves, whatever module
+  prints them: the editor marks them (`data-wbce-tiptap`) and the core asks for the
+  assets (`WysiwygEditor::frontendAssets()`, needs the matching WBCE core).
+- A template can replace any frontend file, or add to a stylesheet with
+  `<name>_overrides.css`.
+
+### Changed
+
+- The styles of TipTap's own constructs, code blocks and syntax colours included, moved
+  from `prose.css` to `content.css`; `prose.css` is typography only.
+  `tiptap_prose_stylesheets()` returns both. Who links `prose.css` with a `<link>` of
+  their own still gets `content.css` for marked content; content saved before this
+  release has no mark yet and needs it linked as well.
+- Syntax colours in the editor and on the page now follow the light "wbce-day" theme of
+  the CodeMirror_Config module, per language. It is a fixed copy: nothing is read from
+  that module, and the code boxes stay light. highlight.js splits code differently from
+  CodeMirror, so single words can still differ.
+- Code colours moved into `assets/code-colorize.css`, built on `--wbce-code-*` variables.
+  A template switches to dark code blocks or to the former colours with an empty file
+  `code-colorize-dark` or `code-colorize-classic` in its `modules/tiptap_editor/`, and
+  sets own values in `code-colorize-custom.css` there. This applies in the editor too.
+- Names, properties, method calls and operators in JavaScript, PHP and Twig blocks are
+  coloured too (`assets/code-tokens.js`), in the editor and on the page.
+- JavaScript code blocks are labelled "JS", on the page and in the editor's language
+  picker.
+- Twig code blocks are coloured on the published page too, with the same rules as in the
+  editor. They stayed plain before.
+- The language badge of an HTML code block said "XML" on the published page.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

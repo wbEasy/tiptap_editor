@@ -160,4 +160,20 @@ $MOD_TIPTAP = [
     'err_save'              => 'Datei konnte nicht gespeichert werden',
     'err_too_large'         => 'Die Datei ist größer, als der Server erlaubt',
     'err_upload'            => 'Das Bild konnte nicht hochgeladen werden und wurde nicht eingefügt.',
+
+    // Link previews
+    'link_menu'             => 'Darstellung des Links',
+    'link_large'            => 'Große Vorschau',
+    'link_small'            => 'Kompakte Vorschau',
+    'link_title'            => 'Seitentitel',
+    'link_url'              => 'Adresse (URL)',
+    'link_open'             => 'Link öffnen',
+    'link_edit'             => 'Link bearbeiten',
+    'link_remove'           => 'Karte entfernen',
+    'link_unlink'           => 'Link entfernen',
+    'link_loading'          => 'Wird geladen …',
+    'link_failed'           => 'Für diese Adresse gibt es keine Vorschau',
+    'link_too_many'         => 'Zu viele Anfragen, bitte kurz warten',
+    'link_play'             => 'Video abspielen',
+    'link_post_x'           => '{name} auf X',
 ];

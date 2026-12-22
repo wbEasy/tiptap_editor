@@ -143,18 +143,13 @@
 }
 .ev-prose .ev-codeblock pre { padding-top: 34px; }
 
-/* highlight.js — light theme */
-.ev-prose .hljs-comment, .ev-prose .hljs-quote                                          { color: #8a9097; font-style: italic; }
-.ev-prose .hljs-keyword, .ev-prose .hljs-selector-tag,
-.ev-prose .hljs-built_in, .ev-prose .hljs-name, .ev-prose .hljs-tag                    { color: #c026d3; }
-.ev-prose .hljs-string,  .ev-prose .hljs-attr,
-.ev-prose .hljs-symbol,  .ev-prose .hljs-bullet, .ev-prose .hljs-template-tag          { color: #018a26; }
-.ev-prose .hljs-number,  .ev-prose .hljs-literal,
-.ev-prose .hljs-variable,.ev-prose .hljs-template-variable                              { color: #b45309; }
-.ev-prose .hljs-title,   .ev-prose .hljs-section                                        { color: #1d6fd6; }
-.ev-prose .hljs-attribute                                                                { color: #7c3aed; }
-.ev-prose .hljs-type,    .ev-prose .hljs-selector-id, .ev-prose .hljs-selector-class   { color: #0f766e; }
-.ev-prose .hljs-meta                                                                     { color: #9098a0; }
+/* code blocks take the colours a template sets; the syntax colours are in code-colorize.css */
+.ev-prose .ev-codeblock pre {
+  background: var(--wbce-code-bg, var(--ev-code-bg));
+  color: var(--wbce-code-text, inherit);
+  border-color: var(--wbce-code-border, var(--ev-border));
+  color-scheme: var(--wbce-code-scheme, normal);
+}
 
 /* ---- FileTree / PageTree ---- */
 .ev-prose pre.file-tree,

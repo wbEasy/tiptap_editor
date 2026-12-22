@@ -1,0 +1,53 @@
+/* code-colorize-dark.css — dark code blocks (CodeMirror's "wbce-night" colours)
+ * A template switches it on with an empty file
+ *   templates/<template>/modules/tiptap_editor/code-colorize-dark
+ * It is loaded on top of code-colorize.css.
+ * Dark only for visitors who prefer it, or behind a theme switch of your own: leave
+ * the empty file out and copy the block below into code-colorize-custom.css there,
+ * wrapped in @media (prefers-color-scheme: dark) { … } or with :root replaced by
+ * your selector, e.g. [data-theme="dark"].
+ *
+ * @package      tiptap_editor
+ * @link         https://github.com/wbEasy/tiptap_editor
+ */
+:root {
+  --wbce-code-bg:                  #1d2941;
+  --wbce-code-text:                #f8f8f2;
+  --wbce-code-border:              #3a4a6b;
+  --wbce-code-badge-bg:            #4c607e;
+  --wbce-code-badge-text:          #e6edf7;
+  --wbce-code-button:              #bec3cd;
+  --wbce-code-button-hover-bg:     rgba(255,255,255,.12);
+  --wbce-code-button-hover-border: #727aa9;
+  --wbce-code-button-hover-text:   #ffffff;
+  --wbce-code-operator:            #ff79c6;
+  --wbce-code-scheme:              dark;   /* scrollbars */
+
+  --wbce-code-comment:             #c2c2c2;
+  --wbce-code-keyword:             #e5a3be;
+  --wbce-code-atom:                #6edcff;
+  --wbce-code-number:              #bd93f9;
+  --wbce-code-def:                 #ff79c6;
+  --wbce-code-variable:            #fa9a50;
+  --wbce-code-variable-2:          #c9e4ff;
+  --wbce-code-variable-3:          #ffb86c;
+  --wbce-code-property:            #66d9ef;
+  --wbce-code-string:              #fff5c1;
+  --wbce-code-string-2:            #fae88c;
+  --wbce-code-meta:                #f8f8f2;
+  --wbce-code-qualifier:           #50fa7b;
+  --wbce-code-builtin:             #a4fa50;
+  --wbce-code-tag:                 #ff79c6;
+  --wbce-code-attribute:           #50fa7b;
+  --wbce-code-heading:             #f8f8f2;
+  --wbce-code-quote:               #f8f8f2;
+  --wbce-code-htt-tag:             #e5a3be;
+  --wbce-code-htt-var:             #c9e4ff;
+  --wbce-code-htt-filter:          #a4fa50;
+  --wbce-code-htt-arg:             #fff5c1;
+  --wbce-code-htt-pipe:            #ff79c6;
+  --wbce-code-added:               #c3e88d;
+  --wbce-code-added-bg:            rgba(46,160,67,.25);
+  --wbce-code-removed:             #ffb3b0;
+  --wbce-code-removed-bg:          rgba(248,81,73,.25);
+}

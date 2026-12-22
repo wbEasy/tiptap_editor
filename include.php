@@ -18,6 +18,24 @@ if (count(get_included_files()) === 1) { header('HTTP/1.0 404 Not Found'); exit(
  */
 
 require_once __DIR__ . '/texts.php';
+require_once __DIR__ . '/frontend_assets.php';
+
+if (!function_exists('tiptap_editor_template')) {
+    /**
+     * Template of the page being edited (the default one where there is none):
+     * whose code colours the editor shows.
+     */
+    function tiptap_editor_template(): string
+    {
+        $default = defined('DEFAULT_TEMPLATE') ? DEFAULT_TEMPLATE : '';
+        $pageId  = (int) ($GLOBALS['page_id'] ?? $_GET['page_id'] ?? 0);
+        if ($pageId <= 0 || !isset($GLOBALS['database'])) {
+            return $default;
+        }
+        $template = (string) $GLOBALS['database']->fetchValue('SELECT `template` FROM `{TP}pages` WHERE `page_id` = ?', [$pageId]);
+        return $template !== '' ? $template : $default;
+    }
+}
 
 if (!function_exists('tiptap_instance')) {
     function tiptap_instance($name, $id, $content, $width = '100%', $height = '400px', $toolbar = '')
@@ -74,7 +92,11 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=40">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=43">' . "\n";
+            // code colours, as the edited page's template chooses them
+            foreach (tiptap_code_stylesheets(tiptap_editor_template()) as $css) {
+                echo '<link rel="stylesheet" href="' . $css['url'] . '?' . (int) @filemtime($css['path']) . '">' . "\n";
+            }
             // Code in the editor uses the same font as on the published page (see
             // tiptap_frontend_assets()); without the CodeMirror_Config module the stack falls back.
             $codeFont = '/modules/CodeMirror_Config/codemirror/fonts/Proggy.woff';
@@ -90,7 +112,13 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=50"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=54"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/marker.js?v=1"></script>' . "\n";
+            // names and operators in code blocks (also used on the published page)
+            echo '<script src="' . $modUrl . '/code-tokens.js?v=1"></script>' . "\n";
+            // link previews: plugs into the bundle, so it comes right after it
+            echo '<link rel="stylesheet" href="' . $modUrl . '/unfurl.css?v=1">' . "\n";
+            echo '<script src="' . $modUrl . '/unfurl.js?v=1"></script>' . "\n";
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .
@@ -141,81 +169,29 @@ HTML;
 }
 
 /**
- * The stylesheets that style TipTap content on the published page, in load order.
+ * Queue everything a page needs to show TipTap content inside an element with
+ * class "wbce-prose": the typography (prose.css) on top of what the constructs
+ * need. Pass $fileTree = true when the content holds a file or page tree.
+ * Safe to call any number of times.
  *
- * A template can take over the styling without touching this module:
- *
- *   templates/<template>/modules/tiptap_editor/prose.css
- *       replaces the module's own prose.css
- *   templates/<template>/modules/tiptap_editor/prose_overrides.css
- *       is loaded after the active prose.css (the template's own, or the
- *       module's when the template has none) and only adds to / overrides it
- *
- * "<template>" is the template of the page being shown (TEMPLATE), so each
- * template can look different. Returns a list of ['url' => ..., 'path' => ...].
- */
-if (!function_exists('tiptap_prose_stylesheets')) {
-    function tiptap_prose_stylesheets(?string $template = null): array
-    {
-        if ($template === null) {
-            $template = defined('TEMPLATE') ? TEMPLATE
-                      : (defined('DEFAULT_TEMPLATE') ? DEFAULT_TEMPLATE : '');
-        }
-
-        $base = [
-            'path' => WB_PATH . '/modules/tiptap_editor/assets/prose.css',
-            'url'  => WB_URL  . '/modules/tiptap_editor/assets/prose.css',
-        ];
-        $overrides = null;
-
-        // Template names are folder names; refuse anything that is not.
-        if ($template !== '' && preg_match('/^[A-Za-z0-9_.-]+$/', $template) && $template !== '.' && $template !== '..') {
-            $dir = WB_PATH . '/templates/' . $template . '/modules/tiptap_editor/';
-            $url = WB_URL  . '/templates/' . $template . '/modules/tiptap_editor/';
-            if (is_file($dir . 'prose.css')) {
-                $base = ['path' => $dir . 'prose.css', 'url' => $url . 'prose.css'];
-            }
-            if (is_file($dir . 'prose_overrides.css')) {
-                $overrides = ['path' => $dir . 'prose_overrides.css', 'url' => $url . 'prose_overrides.css'];
-            }
-        }
-
-        return $overrides ? [$base, $overrides] : [$base];
-    }
-}
-
-/**
- * Queue what a page needs to show TipTap content: the prose stylesheet(s) (see
- * tiptap_prose_stylesheets()) and prose.js. The content itself must sit in an
- * element with class "wbce-prose". Pass $fileTree = true when the content holds
- * a file or page tree. Safe to call any number of times.
+ * Content printed without that wrapper needs no call: the core finds TipTap's
+ * constructs itself (frontend_assets.php).
  */
 if (!function_exists('tiptap_frontend_assets')) {
     function tiptap_frontend_assets(bool $fileTree = false): void
     {
-        static $queued = false, $treeQueued = false;
-        if (!class_exists('I')) {
-            return;
-        }
-        $assets = WB_URL . '/modules/tiptap_editor/assets/';
-        if (!$queued) {
-            $queued = true;
-            foreach (tiptap_prose_stylesheets() as $i => $css) {
-                I::insertCssFile($css['url'], 'head_late', [], $i === 0 ? 'tiptap-prose' : 'tiptap-prose-overrides');
-            }
-            I::insertJsFile($assets . 'prose.js', 'body_late');
-            // Code in the published text uses the font of the CodeMirror_Config module (when it is
-            // installed). AssetQueue writes the @font-face (self-hosted, nothing is fetched elsewhere);
-            // prose.css puts the family first in its monospace stack.
-            $codeFont = '/modules/CodeMirror_Config/codemirror/fonts/Proggy.woff';
-            if (is_file(WB_PATH . $codeFont)) {
-                I::insertFont(WB_URL . $codeFont, ['family' => 'Proggy', 'weight' => '400', 'display' => 'swap']);
-            }
-        }
-        if ($fileTree && !$treeQueued) {
-            $treeQueued = true;
-            I::insertCssFile($assets . 'filetree.css');
-            I::insertJsFile($assets . 'filetree.js', 'body_late');
+        // content.css first, so prose.css and a template's prose_overrides.css come after it
+        tiptap_queue_css('content.css');
+        tiptap_queue_code_colors();
+        tiptap_queue_css('unfurl.css');
+        tiptap_queue_css('prose.css');
+        tiptap_queue_js('unfurl-front.js');
+        tiptap_queue_js('code-tokens.js');
+        tiptap_queue_js('prose.js');
+        tiptap_queue_code_font();
+        if ($fileTree) {
+            tiptap_queue_css('filetree.css');
+            tiptap_queue_js('filetree.js');
         }
     }
 }

@@ -1,0 +1,231 @@
+/* code-colorize.css — the colours of code blocks, in the editor and on the page
+ * Light scheme: a fixed copy of CodeMirror's "wbce-day" colours, per language.
+ * Nothing is read from that module.
+ *
+ * A template chooses in templates/<template>/modules/tiptap_editor/ :
+ *   code-colorize-dark         empty file: dark code blocks
+ *   code-colorize-classic      empty file: the colours used up to 1.4.0
+ *   code-colorize-custom.css   own values. It is loaded last, so it only has to say
+ *                              what differs — usually a few of the variables below.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ */
+
+/* The palette. :where() has no weight, so any :root {} of a template wins. */
+:where(:root) {
+  --wbce-code-comment:             #d68839;
+  --wbce-code-keyword:             #ae00e7;
+  --wbce-code-atom:                #3113ff;
+  --wbce-code-number:              #164;
+  --wbce-code-def:                 #00f;
+  --wbce-code-variable:            #215685;
+  --wbce-code-variable-2:          #05a;
+  --wbce-code-variable-3:          #085;
+  --wbce-code-property:            #8daa00;
+  --wbce-code-string:              #a11;
+  --wbce-code-string-2:            #f50;
+  --wbce-code-meta:                #555;
+  --wbce-code-qualifier:           #555;
+  --wbce-code-builtin:             #30a;
+  --wbce-code-tag:                 #170;
+  --wbce-code-attribute:           #00c;
+  --wbce-code-heading:             #00f;
+  --wbce-code-quote:               #090;
+  --wbce-code-htt-tag:             #7c4dff;
+  --wbce-code-htt-var:             #c0392b;
+  --wbce-code-htt-filter:          #0277bd;
+  --wbce-code-htt-arg:             #2e7d32;
+  --wbce-code-htt-pipe:            #8a9097;
+  --wbce-code-added:               #116329;
+  --wbce-code-added-bg:            #dafbe1;
+  --wbce-code-removed:             #82071e;
+  --wbce-code-removed-bg:          #ffebe9;
+
+  /* box, badge and copy button; not set here, these are the values in use:
+     --wbce-code-bg: #f6f8fa;
+     --wbce-code-text: #1f2328;
+     --wbce-code-border: #d0d7de;
+     --wbce-code-badge-bg: #d3e1ee;
+     --wbce-code-badge-text: #6e8daa;
+     --wbce-code-button: #8c959f;
+     --wbce-code-button-hover-bg: rgba(255,255,255,.85);
+     --wbce-code-button-hover-border: #d0d7de;
+     --wbce-code-button-hover-text: #1f2328;
+     operators take the text colour unless --wbce-code-operator is set */
+}
+
+/* ════ Editor ════ */
+.ev-prose .hljs-comment,
+.ev-prose .hljs-quote { color: var(--wbce-code-comment); font-style: italic; }
+.ev-prose .hljs-tag { color: var(--wbce-code-tag); }
+.ev-prose .hljs-meta { color: var(--wbce-code-meta); }
+.ev-prose .hljs-template-tag { color: var(--wbce-code-tag); }
+.ev-prose .hljs-template-variable { color: var(--wbce-code-variable); }
+.ev-prose .hljs-string { color: var(--wbce-code-string); }
+.ev-prose .hljs-tt-template { color: var(--wbce-code-string-2); }
+.ev-prose .hljs-subst { color: var(--wbce-code-text, inherit); }
+.ev-prose .hljs-punctuation { color: inherit; }
+.ev-prose .hljs-operator { color: var(--wbce-code-operator, inherit); }
+.ev-prose .hljs-name,
+.ev-prose .hljs-selector-tag { color: var(--wbce-code-tag); }
+.ev-prose .hljs-attr { color: var(--wbce-code-attribute); }
+.ev-prose .hljs-attribute { color: var(--wbce-code-property); }
+.ev-prose .hljs-keyword { color: var(--wbce-code-keyword); }
+.ev-prose .hljs-meta .hljs-keyword,
+.ev-prose .hljs-meta.hljs-keyword { color: var(--wbce-code-meta); }
+.ev-prose .hljs-built_in,
+.ev-prose .hljs-title.invoke__,
+.ev-prose .hljs-selector-id { color: var(--wbce-code-builtin); }
+.ev-prose .hljs-title { color: var(--wbce-code-def); }
+.ev-prose .hljs-variable { color: var(--wbce-code-variable-2); }
+.ev-prose .hljs-variable.constant_,
+.ev-prose .hljs-template-variable .hljs-keyword,
+.ev-prose .hljs-template-variable.hljs-keyword { color: var(--wbce-code-variable); }
+.ev-prose .hljs-number { color: var(--wbce-code-number); }
+.ev-prose .hljs-literal,
+.ev-prose .hljs-literal.hljs-keyword,
+.ev-prose .hljs-literal .hljs-keyword,
+.ev-prose .hljs-symbol { color: var(--wbce-code-atom); }
+.ev-prose .hljs-type,
+.ev-prose .hljs-selector-pseudo { color: var(--wbce-code-variable-3); }
+.ev-prose .hljs-selector-class,
+.ev-prose .hljs-selector-attr { color: var(--wbce-code-qualifier); }
+.ev-prose .hljs-regexp,
+.ev-prose .hljs-bullet { color: var(--wbce-code-string-2); }
+.ev-prose .hljs-section { color: var(--wbce-code-heading); font-weight: 600; }
+.ev-prose .hljs-addition { color: var(--wbce-code-added); background: var(--wbce-code-added-bg); }
+.ev-prose .hljs-deletion { color: var(--wbce-code-removed); background: var(--wbce-code-removed-bg); }
+.ev-prose .hljs-emphasis { font-style: italic; }
+.ev-prose .hljs-strong { font-weight: 600; }
+.ev-prose .hljs-tt-var { color: var(--wbce-code-variable); }
+.ev-prose .hljs-tt-prop,
+.ev-prose .hljs-property { color: var(--wbce-code-property); }
+.ev-prose .hljs-tt-brace { color: var(--wbce-code-tag); }
+
+/* css */
+.ev-prose .ev-codeblock:has(option[value="css"]:checked) .hljs-keyword { color: var(--wbce-code-def); }
+.ev-prose .ev-codeblock:has(option[value="css"]:checked) .hljs-attr { color: var(--wbce-code-variable-2); }
+.ev-prose .ev-codeblock:has(option[value="css"]:checked) .hljs-meta { color: var(--wbce-code-keyword); }
+.ev-prose .ev-codeblock:has(option[value="css"]:checked) .hljs-built_in { color: var(--wbce-code-atom); }
+
+/* js */
+.ev-prose .ev-codeblock:has(option:is([value="js"],[value="javascript"]):checked) .hljs-title,
+.ev-prose .ev-codeblock:has(option:is([value="js"],[value="javascript"]):checked) .hljs-built_in { color: var(--wbce-code-variable); }
+.ev-prose .ev-codeblock:has(option:is([value="js"],[value="javascript"]):checked) .hljs-attr { color: var(--wbce-code-property); }
+.ev-prose .ev-codeblock:has(option:is([value="js"],[value="javascript"]):checked) .hljs-variable.language_ { color: var(--wbce-code-keyword); }
+
+/* sql */
+.ev-prose .ev-codeblock:has(option[value="sql"]:checked) .hljs-built_in { color: var(--wbce-code-keyword); }
+
+/* json */
+.ev-prose .ev-codeblock:has(option[value="json"]:checked) .hljs-attr { color: var(--wbce-code-property); }
+
+/* ini */
+.ev-prose .ev-codeblock:has(option[value="ini"]:checked) .hljs-attr { color: var(--wbce-code-def); }
+.ev-prose .ev-codeblock:has(option[value="ini"]:checked) .hljs-string,
+.ev-prose .ev-codeblock:has(option[value="ini"]:checked) .hljs-number,
+.ev-prose .ev-codeblock:has(option[value="ini"]:checked) .hljs-literal { color: var(--wbce-code-quote); }
+
+/* twig */
+.ev-prose .ev-codeblock:has(option[value="twig"]:checked) .hljs-name { color: var(--wbce-code-keyword); }
+.ev-prose .ev-codeblock:has(option[value="twig"]:checked) .hljs-tag.hljs-name,
+.ev-prose .ev-codeblock:has(option[value="twig"]:checked) .hljs-tag .hljs-name { color: var(--wbce-code-tag); }
+
+/* htt */
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-template-tag { color: var(--wbce-code-htt-tag); font-weight: 600; }
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-template-variable { color: var(--wbce-code-htt-var); }
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-variable { color: var(--wbce-code-htt-var); font-weight: 600; }
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-built_in { color: var(--wbce-code-htt-filter); }
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-template-variable.hljs-string,
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-template-variable .hljs-string { color: var(--wbce-code-htt-arg); }
+.ev-prose .ev-codeblock:has(option[value="htt"]:checked) .hljs-operator { color: var(--wbce-code-htt-pipe); }
+
+/* ════ Published page ════ */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-comment,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-quote { color: var(--wbce-code-comment); font-style: italic; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-tag { color: var(--wbce-code-tag); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-meta { color: var(--wbce-code-meta); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-template-tag { color: var(--wbce-code-tag); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-template-variable { color: var(--wbce-code-variable); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-string { color: var(--wbce-code-string); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-tt-template { color: var(--wbce-code-string-2); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-subst { color: var(--wbce-code-text, #1f2328); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-punctuation { color: inherit; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-operator { color: var(--wbce-code-operator, inherit); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-name,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-selector-tag { color: var(--wbce-code-tag); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-attr { color: var(--wbce-code-attribute); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-attribute { color: var(--wbce-code-property); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-keyword { color: var(--wbce-code-keyword); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-meta .hljs-keyword,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-meta.hljs-keyword { color: var(--wbce-code-meta); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-built_in,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-title.invoke__,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-selector-id { color: var(--wbce-code-builtin); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-title { color: var(--wbce-code-def); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-variable { color: var(--wbce-code-variable-2); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-variable.constant_,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-template-variable .hljs-keyword,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-template-variable.hljs-keyword { color: var(--wbce-code-variable); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-number { color: var(--wbce-code-number); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-literal,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-literal.hljs-keyword,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-literal .hljs-keyword,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-symbol { color: var(--wbce-code-atom); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-type,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-selector-pseudo { color: var(--wbce-code-variable-3); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-selector-class,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-selector-attr { color: var(--wbce-code-qualifier); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-regexp,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-bullet { color: var(--wbce-code-string-2); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-section { color: var(--wbce-code-heading); font-weight: 600; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-addition { color: var(--wbce-code-added); background: var(--wbce-code-added-bg); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-deletion { color: var(--wbce-code-removed); background: var(--wbce-code-removed-bg); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-emphasis { font-style: italic; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-strong { font-weight: 600; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-tt-var { color: var(--wbce-code-variable); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-tt-prop,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-property { color: var(--wbce-code-property); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) .hljs-tt-brace { color: var(--wbce-code-tag); }
+
+/* css */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-css .hljs-keyword { color: var(--wbce-code-def); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-css .hljs-attr { color: var(--wbce-code-variable-2); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-css .hljs-meta { color: var(--wbce-code-keyword); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-css .hljs-built_in { color: var(--wbce-code-atom); }
+
+/* js */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code:is(.language-js, .language-javascript) .hljs-title,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code:is(.language-js, .language-javascript) .hljs-built_in { color: var(--wbce-code-variable); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code:is(.language-js, .language-javascript) .hljs-attr { color: var(--wbce-code-property); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code:is(.language-js, .language-javascript) .hljs-variable.language_ { color: var(--wbce-code-keyword); }
+
+/* sql */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-sql .hljs-built_in { color: var(--wbce-code-keyword); }
+
+/* json */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-json .hljs-attr { color: var(--wbce-code-property); }
+
+/* ini */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-ini .hljs-attr { color: var(--wbce-code-def); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-ini .hljs-string,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-ini .hljs-number,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-ini .hljs-literal { color: var(--wbce-code-quote); }
+
+/* twig */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-twig .hljs-name { color: var(--wbce-code-keyword); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-twig .hljs-tag.hljs-name,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-twig .hljs-tag .hljs-name { color: var(--wbce-code-tag); }
+
+/* htt */
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-template-tag { color: var(--wbce-code-htt-tag); font-weight: 600; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-template-variable { color: var(--wbce-code-htt-var); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-variable { color: var(--wbce-code-htt-var); font-weight: 600; }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-built_in { color: var(--wbce-code-htt-filter); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-template-variable.hljs-string,
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-template-variable .hljs-string { color: var(--wbce-code-htt-arg); }
+:is(pre[data-wbce-tiptap="code"], .wbce-prose pre) code.language-htt .hljs-operator { color: var(--wbce-code-htt-pipe); }

@@ -157,4 +157,20 @@ $MOD_TIPTAP = [
     'err_save'              => 'Could not save file',
     'err_too_large'         => 'The file is larger than the server allows',
     'err_upload'            => 'The image could not be uploaded and was not inserted.',
+
+    // Link previews
+    'link_menu'             => 'Link display',
+    'link_large'            => 'Large card',
+    'link_small'            => 'Compact card',
+    'link_title'            => 'Page title',
+    'link_url'              => 'Address (URL)',
+    'link_open'             => 'Open link',
+    'link_edit'             => 'Edit link',
+    'link_remove'           => 'Remove card',
+    'link_unlink'           => 'Remove link',
+    'link_loading'          => 'Loading …',
+    'link_failed'           => 'No preview available for this address',
+    'link_too_many'         => 'Too many requests, please wait a moment',
+    'link_play'             => 'Play video',
+    'link_post_x'           => '{name} on X',
 ];

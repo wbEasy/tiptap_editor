@@ -114,6 +114,39 @@ The lock next to the size keeps the picture's proportions (only `width` is store
 a ratio of your own: the image gets `width`, `height` and an `aspect-ratio` style. A caption turns the image into
 `<figure class="ev-figure"><img …><figcaption>…</figcaption></figure>`; without one it stays a plain `<img>`.
 
+## Link previews
+
+A web link can be shown in four ways. A small menu appears at the link or card (hover,
+click, tap, or `Ctrl+Alt+U` / `Enter` from the keyboard) and switches between them; every
+switch can be undone.
+
+| Mode        | Looks like                                                      |
+| ----------- | --------------------------------------------------------------- |
+| Large card  | picture, title, description, domain — a video plays in place    |
+| Compact card| thumbnail on the left, title, domain                            |
+| Page title  | a normal link with the page's title as its text                 |
+| Address     | a normal link showing the address                               |
+
+An address pasted alone into an empty line becomes a large card (in lists and tables it
+stays a link). A link inside running text offers *page title* and *address* only. If the
+page cannot be read, the address simply stays. Internal links (`[pagelink:ID]`) are not
+affected.
+
+A card is stored as `<div class="ev-link ev-link--large" data-url="…" …>` around an
+ordinary link, a text link as `<a data-link-mode="…" …>`. Everything read from the page
+is kept in `data-` attributes, so switching loads nothing again.
+
+A post on X (Twitter) becomes a text card — author and text, from X's oEmbed service; X
+hands out no pictures there, and a profile or search address stays a link.
+
+**What the server does** (`unfurl.php`): logged-in users only; `http`/`https` on port 80
+or 443; the host must resolve to public addresses only, the connection is pinned to the
+checked address, every redirect is checked again; time and size are limited; at most 30
+requests a minute. Needs PHP's `curl` extension. Preview images are copied to
+`media/unfurl/` (WebP), so the published page loads nothing from other servers — this
+needs the *media upload* right; without it the card has no picture. A YouTube video is
+requested from `youtube-nocookie.com` only after the visitor clicks play.
+
 ## What gets stored
 
 Plain HTML — `<h2>`, `<pre><code class="language-php">`, `<pre class="file-tree">`,
@@ -166,50 +199,67 @@ Nothing in the editor bundle needs to change. `include.php` hands the texts to t
 
 ## Rendering the output on the site
 
-The editor styles the *editor*. The published page needs the matching prose stylesheet,
-or the article will look different from what the author saw:
+### What TipTap builds: nothing to do
 
-```php
-$ftBase = WB_URL . '/modules/tiptap_editor/assets/';
+Callouts, toggles, task lists, figures with caption, date chips, file and page trees,
+code blocks and link cards need their own styles and scripts. The editor marks them with
+`data-wbce-tiptap="<kind>"`. Before a page is sent, the core
+(`WysiwygEditor::frontendAssets()`, called by `index.php`) asks every installed editor
+what the page needs; TipTap looks for that attribute and loads only what was found
+(`frontend_assets.php`). So it works in any module — WYSIWYG, News, Blog, a Droplet —
+and stays right after the site switches to another editor. A page without these
+constructs loads nothing.
 
-I::insertCssFile($ftBase . 'prose.css');
-I::insertJsFile($ftBase . 'prose.js', 'BODY BTM-');
+Limits: the module must stay installed, and output that does not go through `index.php`
+(an AJAX fragment, say) has to call `WysiwygEditor::frontendAssets($html)` itself. Content
+saved before this release carries the attribute only after it is saved again.
 
-if (strpos($output, 'file-tree') !== false || strpos($output, 'page-tree') !== false) {
-    I::insertCssFile($ftBase . 'filetree.css');
-    I::insertJsFile($ftBase . 'filetree.js', 'BODY BTM-');
-}
+### Typography: the wrapper
 
-echo '<div class="wbce-prose">' . $output . '</div>';
-```
+Headings, paragraphs, tables and the like are the template's job. To give them the
+module's GitHub-like look, call `tiptap_frontend_assets()` (from `include.php`) and put
+the content into `<div class="wbce-prose">`. That loads `content.css`, `prose.css` and
+the scripts; pass `true` when the content holds a file or page tree.
 
 ### Restyling it per template
 
-A template can take over the published look without editing this module. Put the
-files in the template, next to its other module overrides:
+A template can replace any frontend file with its own copy in
+`templates/<template>/modules/tiptap_editor/`: `content.css`, `prose.css`, `unfurl.css`,
+`filetree.css`, and the scripts `prose.js`, `filetree.js`, `unfurl-front.js`. For a
+stylesheet, `<name>_overrides.css` there is loaded after the active one and only adds to
+it — usually the better choice, as updates of the module then keep arriving. Link cards
+also follow `--wbce-card-bg`, `--wbce-card-border`, `--wbce-card-text` and
+`--wbce-card-muted`.
 
-| File in `templates/<template>/modules/tiptap_editor/` | Effect |
-| --- | --- |
-| `prose.css` | replaces the module's `assets/prose.css` |
-| `prose_overrides.css` | loaded **after** the active `prose.css` (the template's own, or the module's when the template has none) — add or change only what differs |
+### Code colours, light and dark
 
-`<template>` is the template of the page being shown. Both files are optional and
-can be combined. Use `tiptap_frontend_assets()` instead of the hard-coded
-`I::insertCssFile('…/prose.css')` above and the override rules apply
-automatically (it queues the stylesheets and `prose.js`; pass `true` when the content
-holds a file or page tree). `tiptap_prose_stylesheets()` returns the resolved list if
-you need the URLs yourself. Modules built on DynamicFields get this for free.
+The colours of code blocks are in `assets/code-colorize.css`, for the editor and the
+published page. A template picks what it wants in the folder above:
 
-The `.wbce-prose` wrapper is required — every rule in `prose.css` is scoped to it.
-`prose.js` adds the language badge and copy button to code blocks and applies syntax
-highlighting. Nothing is loaded from a CDN: inside the editor highlight.js is part
-of `tiptap.bundle.js`, and on the published page `prose.js` takes it from
-`modules/MarkdownWbce/layout/vendor/hljs/` — the core module that already
-self-hosts that library, so an installation keeps one copy and one version of it.
-An already loaded `window.hljs` always wins, so nothing is fetched twice; without
-MarkdownWbce the code blocks simply stay uncoloured (badge and copy button do not
-depend on it). The token colours come from `prose.css`, not from a highlight.js
-theme. See `modules/docs_section/view.php` for the whole thing in context.
+| File there                 | Result                                                   |
+| -------------------------- | -------------------------------------------------------- |
+| none                       | light (CodeMirror's "wbce-day" colours)                  |
+| `code-colorize-dark`       | dark ("wbce-night")                                      |
+| `code-colorize-classic`    | the colours used up to 1.4.0                             |
+| `code-colorize-custom.css` | your own values, loaded last                             |
+
+The first two are switches: an empty file is enough, and `.txt` or `.css` at the end is
+accepted too (a `.css` with content replaces the module's scheme). With both, dark wins.
+`code-colorize-custom.css` works alone or on top of a scheme and only needs what differs:
+
+```css
+:root {
+  --wbce-code-bg: #fffdf5;       /* a warmer light box */
+  --wbce-code-comment: #8a6d3b;
+}
+```
+
+A dark box needs dark-scheme colours for every token too, or the text becomes unreadable —
+so do not change `--wbce-code-bg` to a dark value alone; use the `code-colorize-dark`
+switch. The header of `assets/code-colorize-dark.css` shows how to follow the visitor's
+system setting or a theme switch instead. The classic colours are fixed values: there the
+variables change only box, badge and button. The editor takes the files of the edited
+page's template. File and page trees and inline code are not affected.
 
 ## Files
 
@@ -219,15 +269,26 @@ theme. See `modules/docs_section/view.php` for the whole thing in context.
 | `texts.php`                 | Loads the texts from `languages/` (English first)       |
 | `languages/*.php`           | All interface texts and error messages, one file per language |
 | `upload.php`                | Paste/drop image endpoint                               |
+| `unfurl.php` / `unfurl_lib.php` | Link preview endpoint and its guarded page reader   |
+| `frontend_assets.php`       | Finds TipTap's constructs on a page and queues what they need |
+| `assets/unfurl.js` / `.css` | Link previews in the editor; card styles                |
+| `assets/unfurl-front.js`    | Plays a video card on the published page                |
 | `assets/tiptap.bundle.js`   | The editor itself — the shipped build                   |
 | `assets/editor.css`         | Editor chrome (toolbar, menus, bubble, node views)      |
-| `assets/prose.css` / `.js`  | Frontend rendering of saved content                     |
+| `assets/content.css`        | Styles of what TipTap builds, no wrapper needed         |
+| `assets/prose.css` / `.js`  | Typography in `.wbce-prose`; highlighting, copy button  |
+| `assets/code-colorize.css`  | Code colours, editor and page; light                    |
+| `assets/code-colorize-dark.css` / `-classic.css` | Schemes a template switches on     |
+| `assets/code-tokens.js`     | Marks names and operators that highlight.js leaves plain |
+| `assets/marker.js`          | Writes `data-wbce-tiptap` onto the constructs           |
 | `assets/filetree.css`/`.js` | Tree renderer, shared with MarkdownWbce                 |
 | `assets/marked.min.js`      | Markdown → HTML for the import dialog                   |
 | `assets/dompurify.min.js`   | Sanitising imported content                             |
 
 `tiptap.bundle.js` is the built bundle; there is no separate source tree in this
-repository, so changes are made in the bundle itself. After changing any asset, raise
+repository, so changes are made in the bundle itself. Newer features are kept readable
+beside it: `assets/unfurl.js` plugs in through `WbceTiptap.api` and
+`WbceTiptap.extensions`. After changing any asset, raise
 the `?v=` number in `include.php` — browsers cache these files aggressively.
 
 ## Author
