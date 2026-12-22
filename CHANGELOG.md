@@ -5,7 +5,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [1.5.0] - 2026-12-22
+
+### FileTree and PageTree
+
+- New file icons: source and text files share one shape in the colours of the language
+  picker; SQL, Markdown, `.htaccess`, SVG, archives and images have their own, and each
+  pixel image format its own colour. `.twig`, `.htt`, `.ini`, `.xml`, `.yml` and other
+  extensions are recognised.
+- Folders are brown-orange: drawn open when entries follow below them, closed and in a
+  more muted tone when not.
+- A name without an extension or slash is a folder only when entries follow below it,
+  else a file (`LICENSE`, `README`).
+- In page trees every row, subpages or not, has the icon of its visibility; the separate
+  group icon is gone. Top-level pages are bold only when they have subpages.
+- A page tree indented with spaces or tabs gets connector lines.
+- `{DE}`, `{EN}` … show the flag from `/languages/` at the end of the row.
+- The menu-link icon is orange, and PageTree has a new symbol in the menus and on its
+  source view.
+- The dark scheme covers both kinds of tree (`--wbce-tree-*` variables).
+- Fixed: file trees showed a folder for files with an extension they did not know, such
+  as `logo.png`.
 
 ### Added
 
@@ -27,8 +47,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 
 - The Markdown export stopped with an error when an image had a caption.
-- File trees showed a folder for files with an extension they did not know, such as
-  `logo.png`.
 
 ### Changed
 
@@ -45,21 +63,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   A template switches to dark code blocks or to the former colours with an empty file
   `code-colorize-dark` or `code-colorize-classic` in its `modules/tiptap_editor/`, and
   sets own values in `code-colorize-custom.css` there. This applies in the editor too.
-- The dark scheme covers file and page trees as well (`--wbce-tree-*` variables).
-- File trees have new icons: source and text files share one shape in the colours of the
-  language picker; SQL, Markdown, `.htaccess`, SVG, archives and images have their own,
-  and each pixel image format its own colour.
-- Folders are brown-orange: drawn open when entries follow below them, closed and in a
-  more muted tone when not.
-  `.twig`, `.htt`, `.ini`, `.xml`, `.yml` and other extensions are recognised.
-- A name without an extension or slash is a folder only when entries follow below it,
-  else a file (`LICENSE`, `README`).
-- A page tree indented with spaces or tabs gets connector lines.
-- The menu-link icon in trees is orange.
-- `{DE}`, `{EN}` … in a tree show the flag from `/languages/` at the end of the row.
-- Top-level pages of a page tree are bold only when they have subpages.
-- In page trees every row, subpages or not, has the icon of its visibility; the separate
-  group icon is gone. PageTree has a new symbol in the menus and on its source view.
 - Names, properties, method calls and operators in JavaScript, PHP and Twig blocks are
   coloured too (`assets/code-tokens.js`), in the editor and on the page.
 - JavaScript code blocks are labelled "JS", on the page and in the editor's language
