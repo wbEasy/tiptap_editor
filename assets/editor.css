@@ -492,14 +492,14 @@
 .ev-imd-row-src { align-items: stretch; }
 .ev-imd-grow { flex: 1 1 0; min-width: 0; }
 .ev-imd-icon {
-  flex: none; width: 40px; min-height: 36px; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
+  flex: none; width: 40px; height: 34px; min-height: 34px; margin: 0; padding: 0; box-sizing: border-box; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
   display: grid; place-items: center;
   background: var(--ws-surface, #fff); color: var(--ws-text, #1f2328); cursor: pointer;
 }
 .ev-imd-icon:hover { background: var(--ws-border, #eaeef2); }
 .ev-imd-tools { display: flex; gap: 4px; margin-bottom: 4px; }
 .ev-imd-tools button {
-  width: 30px; height: 28px; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
+  width: 30px; height: 28px; margin: 0; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
   display: grid; place-items: center;
   background: var(--ws-surface, #fff); color: var(--ws-text, #1f2328); cursor: pointer;
 }

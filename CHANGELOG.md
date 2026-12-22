@@ -13,6 +13,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   *Width* / *Height* with a lock that keeps the proportions. With the lock open the
   image can get a ratio of its own (`width`, `height` and an `aspect-ratio` style).
 
+### Fixed
+
+- The backend theme no longer pushes the buttons of the image dialog out of line.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added
