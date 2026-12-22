@@ -61,10 +61,11 @@
      * at the end of the row, in both tree kinds. The codes are the ones WBCE ships
      * in /languages/; anything else in braces, such as {TP} or {ID}, stays text. */
     var FLAG_RE = /\s*\{(BG|CA|CS|DA|DE|EN|ES|ET|FI|FR|GR|HR|HU|IT|LV|NL|NO|PL|PT|RU|SK|SV|TR)\}/g;
-    // /languages/ of this installation, found from the address of this script
+    // /languages/ of this installation, found from the address of this script: in
+    // a module, a template's copy, or WBCE's asset cache (MINIFY_JS, bundles)
     var FLAG_BASE = (function () {
         var src  = document.currentScript ? document.currentScript.src : '';
-        var root = src.replace(/(\/templates\/[^\/]+)?\/modules\/tiptap_editor\/.*$/, '');
+        var root = src.replace(/\/(?:templates\/[^\/]+\/modules|modules|cache)\/.*$/, '');
         return root !== src ? root + '/languages/' : '';
     }());
 

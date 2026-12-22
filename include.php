@@ -111,7 +111,7 @@ if (!function_exists('tiptap_instance')) {
             // the bundle: the node views call WbceFileTree.render() as soon as
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=32">' . "\n";
-            echo '<script src="' . $modUrl . '/filetree.js?v=30"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/filetree.js?v=31"></script>' . "\n";
             echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=56"></script>' . "\n";
             echo '<script src="' . $modUrl . '/marker.js?v=1"></script>' . "\n";
             // names and operators in code blocks (also used on the published page)
