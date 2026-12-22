@@ -7,6 +7,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Pasted and dropped PNG and JPEG images are stored as WebP (the original is kept
+  when the conversion is not possible; GIF and SVG stay as they are).
+- Images inside pasted HTML that carry their data with them (`data:` URI) are
+  uploaded to `media/pasted/` too.
+
 ### Changed
 
 - The `</>` button in the main toolbar now turns the current block into a code block
@@ -19,6 +26,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - The "Code …" hint of an empty code block sits at the caret instead of in the top
   left corner of the box.
+- A failed image upload was silent and embedded the picture as Base64 code in the
+  text. It now shows the reason and inserts nothing.
+
+### Security
+
+- Uploading from the editor now needs the *media upload* right (`media_upload`), like
+  uploading in the media library. Before, any logged-in user could do it.
 
 ## [1.2.0] - 2026-12-21
 

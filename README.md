@@ -92,10 +92,16 @@ a tree looks identical in this editor, in the Markdown reader and on the page.
 
 ## Images
 
-Pasting or dropping an image posts it to `upload.php`, which requires a valid session
-and FTAN token, accepts JPEG/PNG/GIF/WebP/SVG only (checked by MIME type, not by
+Pasting or dropping an image posts it to `upload.php`, which requires a valid session,
+a FTAN token and the user's *media upload* right, accepts JPEG/PNG/GIF/WebP/SVG only (checked by MIME type, not by
 extension), and stores it under `media/pasted/YYYY-MM/` with a random file name. The
 response is the public URL.
+
+PNG and JPEG are converted to WebP (quality 82, with the core's `claviska/SimpleImage`);
+GIF, SVG and WebP are stored as they come, and so is anything that cannot be converted.
+Images that arrive inside pasted HTML as `data:` URIs are uploaded the same way. If an
+upload fails, the editor says why and inserts nothing — it never falls back to
+embedding the picture in the text.
 
 If `modules/elfinder` is installed, the image button opens the elFinder picker through
 `ef/elfinder_postmessage.php`; without it, the button falls back to asking for a URL.

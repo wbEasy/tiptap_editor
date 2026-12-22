@@ -145,8 +145,11 @@ $MOD_TIPTAP = [
     'menu_export'           => 'Export',
     'err_not_authenticated' => 'Not authenticated',
     'err_invalid_token'     => 'Invalid token',
+    'err_no_permission'     => 'No permission to upload media',
     'err_no_file'           => 'No file or upload error',
     'err_file_type'         => 'File type not allowed',
     'err_mkdir'             => 'Cannot create upload directory',
     'err_save'              => 'Could not save file',
+    'err_too_large'         => 'The file is larger than the server allows',
+    'err_upload'            => 'The image could not be uploaded and was not inserted.',
 ];
