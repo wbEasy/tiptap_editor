@@ -106,10 +106,12 @@ embedding the picture in the text.
 If `modules/elfinder` is installed, the image button opens the elFinder picker through
 `ef/elfinder_postmessage.php`; without it, the button falls back to asking for a URL.
 
-### Alt, title and caption
+### The image dialog: source, size, alt, title and caption
 
-The pencil button on an image (or Ctrl+Alt+I) opens a dialog for the alternative text, the title and a
-caption with bold/italic. A caption turns the image into
+The pencil button on an image (or Ctrl+Alt+I) opens a dialog for the source (typed or picked from the
+media library), width and height, the alternative text, the title and a caption with bold/italic/code.
+The lock next to the size keeps the picture's proportions (only `width` is stored then). Unlock it for
+a ratio of your own: the image gets `width`, `height` and an `aspect-ratio` style. A caption turns the image into
 `<figure class="ev-figure"><img …><figcaption>…</figcaption></figure>`; without one it stays a plain `<img>`.
 
 ## What gets stored

@@ -487,6 +487,16 @@
 .ev-img-caption { width: 0; min-width: 100%; box-sizing: border-box; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ev-muted); cursor: default; }
 .ev-img-caption:empty { display: none; }
 .ev-imd-hint { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--ws-muted, #6b7280); }
+/* source + media button, width + height + ratio lock */
+.ev-imd-row { display: flex; gap: 8px; align-items: flex-end; }
+.ev-imd-row-src { align-items: stretch; }
+.ev-imd-grow { flex: 1 1 0; min-width: 0; }
+.ev-imd-icon {
+  flex: none; width: 40px; min-height: 36px; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;
+  display: grid; place-items: center;
+  background: var(--ws-surface, #fff); color: var(--ws-text, #1f2328); cursor: pointer;
+}
+.ev-imd-icon:hover { background: var(--ws-border, #eaeef2); }
 .ev-imd-tools { display: flex; gap: 4px; margin-bottom: 4px; }
 .ev-imd-tools button {
   width: 30px; height: 28px; padding: 0; border: 1px solid var(--ws-border, #d0d7de); border-radius: 6px;

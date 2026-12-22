@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- The image dialog has a *Source* field with a button for the media library, and
+  *Width* / *Height* with a lock that keeps the proportions. With the lock open the
+  image can get a ratio of its own (`width`, `height` and an `aspect-ratio` style).
+
 ## [1.3.0] - 2026-12-22
 
 ### Added
