@@ -13,7 +13,7 @@
 $module_name        = 'TipTap Editor';
 $module_directory   = 'tiptap_editor';
 $module_function    = 'wysiwyg';
-$module_version     = '1.2.0';
+$module_version     = '1.3.0';
 $module_platform    = '1.7.0';
 $module_author      = 'Christian M. Stefan';
 $module_license     = 'GNU GPL2';
