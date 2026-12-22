@@ -155,15 +155,16 @@
 .ev-prose pre.file-tree,
 .ev-prose pre.page-tree {
   position: relative; font-family: var(--ev-mono); font-size: 13px; line-height: 1.5;
-  background: #fbfcfd; border: 1px solid var(--ev-border); border-radius: 10px;
+  background: var(--wbce-tree-bg, #fbfcfd); border: 1px solid var(--wbce-tree-border, var(--ev-border)); border-radius: 10px;
+  color-scheme: var(--wbce-tree-scheme, normal);
   padding: 30px 16px 14px; margin: 10px 0; overflow: auto; white-space: pre;
 }
 .ev-prose pre.file-tree { border-left: 3px solid #1d6fd6; }
 .ev-prose pre.page-tree { border-left: 3px solid #7c3aed; }
 .ev-prose pre.file-tree code,
-.ev-prose pre.page-tree code { background: none; border: none; padding: 0; color: #33414d; white-space: pre; }
-.ev-prose pre.file-tree::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%231d6fd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3v4a1 1 0 0 0 1 1h4'/%3E%3Cpath d='M18 17h-7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h4l5 5v7a2 2 0 0 1-2 2'/%3E%3Cpath d='M16 17v2a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E") " FileTree"; color: #1d6fd6; }
-.ev-prose pre.page-tree::after  { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z'/%3E%3Cpath d='M15 17a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z'/%3E%3Cpath d='M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z'/%3E%3Cpath d='M6 15v-1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M12 9v3'/%3E%3C/svg%3E") " PageTree"; color: #7c3aed; }
+.ev-prose pre.page-tree code { background: none; border: none; padding: 0; color: var(--wbce-tree-text, #33414d); white-space: pre; }
+.ev-prose pre.file-tree::after { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%231d6fd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3v4a1 1 0 0 0 1 1h4'/%3E%3Cpath d='M18 17h-7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h4l5 5v7a2 2 0 0 1-2 2'/%3E%3Cpath d='M16 17v2a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E") " FileTree"; color: var(--wbce-tree-badge-text, #1d6fd6); }
+.ev-prose pre.page-tree::after  { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='%237c3aed'%3E%3Cpath transform='matrix(1.299051 0 0 1.276894 -3.588613 -2.917624)' d='M10.115,2.56C10.667,2.56 11.115,3.008 11.115,3.56L11.115,7.047C11.115,7.599 10.667,8.047 10.115,8.047L8.115,8.047L8.115,10L12.769,10L12.769,9.257C12.769,8.705 13.217,8.257 13.769,8.257L19.769,8.257C20.321,8.257 20.769,8.705 20.769,9.257L20.769,12.743C20.769,13.295 20.321,13.743 19.769,13.743L13.769,13.743C13.217,13.743 12.769,13.295 12.769,12.743L12.769,12L8.115,12L8.115,16.974L12.769,16.974L12.769,16.23C12.769,15.678 13.217,15.23 13.769,15.23L19.769,15.23C20.321,15.23 20.769,15.678 20.769,16.23L20.769,19.717C20.769,20.269 20.321,20.717 19.769,20.717L13.769,20.717C13.217,20.717 12.769,20.269 12.769,19.717L12.769,18.974L7.115,18.974C6.563,18.974 6.115,18.526 6.115,17.974L6.115,8.047L4.115,8.047C3.563,8.047 3.115,7.599 3.115,7.047L3.115,3.56C3.115,3.008 3.563,2.56 4.115,2.56L10.115,2.56ZM18.769,16.974L14.769,16.974L14.769,18.974L18.769,18.974L18.769,16.974ZM18.769,10L14.769,10L14.769,12L18.769,12L18.769,10ZM9.185,4.325L5.046,4.325L5.046,6.211L9.185,6.211L9.185,4.325Z'/%3E%3C/svg%3E") " PageTree"; color: var(--wbce-tree-badge-text, #7c3aed); }
 .ev-prose pre.file-tree::after,
 .ev-prose pre.page-tree::after {
   position: absolute; top: 7px; right: 10px;
@@ -195,10 +196,10 @@
   padding: 1px 7px; border-radius: 4px; pointer-events: none;
 }
 .ev-prose .ev-treeblock--file > .ev-tree-preview::after {
-  content: "FileTree"; color: #1d6fd6; background: #e0efff;
+  content: "FileTree"; color: var(--wbce-tree-badge-text, #1d6fd6); background: var(--wbce-tree-badge-bg, #e0efff);
 }
 .ev-prose .ev-treeblock--page > .ev-tree-preview::after {
-  content: "PageTree"; color: #7c3aed; background: #ede9fe;
+  content: "PageTree"; color: var(--wbce-tree-badge-text, #7c3aed); background: var(--wbce-tree-badge-bg, #ede9fe);
 }
 .ev-prose .ev-treeblock > .ev-tree-preview .file-tree-container {
   border-left-width: 3px;

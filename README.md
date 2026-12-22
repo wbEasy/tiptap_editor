@@ -63,7 +63,8 @@ an id already in use loses it. On the site, `prose.css` sets `scroll-margin-top`
 Two block types render an ASCII tree as a real tree. In the editor they show the
 rendered result while the caret is elsewhere and the raw source as soon as you click
 into them; on the site `filetree.js` does the same rendering. Indentation comes from
-the connector characters (`│ ├ └ ─`).
+the connector characters (`│ ├ └ ─`). A PageTree may simply be indented with spaces or
+tabs instead; its lines are then drawn from that.
 
 ```fileTree
 WBCE_ROOT/
@@ -72,8 +73,13 @@ WBCE_ROOT/
     └── Database.php  ← PDO wrapper
 ```
 
-A **FileTree** picks its icons from the file extension; a name ending in `/` is a
-folder. The first space after a file name starts the comment column.
+A **FileTree** picks its icons from the file extension: source and text files get a page
+in the colour of their language; SQL, Markdown, `.htaccess`, archives, images and fonts
+have icons of their own, and every pixel image format its own colour; anything else, names
+without an extension included, is a plain file. A folder is a name ending in `/`, or a
+line with entries below it, so give an empty folder its slash. A folder with entries below
+it is drawn open, else closed. The first space after a file name starts the comment
+column.
 
 A **PageTree** uses page icons and understands WBCE's page states. Because page titles
 contain spaces, a comment there starts only at `//`, `#` or `/*`.
@@ -83,8 +89,9 @@ contain spaces, a comment there starts only at `//`, `#` or `/*`.
 | `{public}` `{hidden}` `{private}` `{registered}` `{none}` | page | sets the row icon to that visibility state  |
 | `{menulink}` or the glyph 🔗                               | both | inserts a link icon exactly where it stands |
 
-A page without a visibility marker renders as `public`; a row that groups others (top
-level, or a name ending in `/`) keeps the group icon unless it carries a marker itself.
+Every row is a page and shows its visibility, `public` without a marker. A row with
+subpages, or with a name ending in `/`, is set in bold. Pages on the top level are
+written without indentation and have no connector lines.
 Markers never appear as text.
 
 `assets/filetree.js` is the shared renderer — `modules/MarkdownWbce` vendors it so that
@@ -239,7 +246,7 @@ published page. A template picks what it wants in the folder above:
 | File there                 | Result                                                   |
 | -------------------------- | -------------------------------------------------------- |
 | none                       | light (CodeMirror's "wbce-day" colours)                  |
-| `code-colorize-dark`       | dark ("wbce-night")                                      |
+| `code-colorize-dark`       | dark ("wbce-night"), file and page trees included        |
 | `code-colorize-classic`    | the colours used up to 1.4.0                             |
 | `code-colorize-custom.css` | your own values, loaded last                             |
 
@@ -259,7 +266,13 @@ so do not change `--wbce-code-bg` to a dark value alone; use the `code-colorize-
 switch. The header of `assets/code-colorize-dark.css` shows how to follow the visitor's
 system setting or a theme switch instead. The classic colours are fixed values: there the
 variables change only box, badge and button. The editor takes the files of the edited
-page's template. File and page trees and inline code are not affected.
+page's template. Code inside a line of text is not affected by any of the files.
+
+With the dark scheme, file and page trees take the box, text, comment and badge colours of
+the code blocks, so a custom `--wbce-code-bg` reaches them too. Lines and the icon of
+files without a language colour have their own variables, `--wbce-tree-line` and
+`--wbce-tree-icon-neutral`. Without the scheme, the
+trees stay light; `--wbce-tree-*` in your custom file recolours them on their own.
 
 ## Files
 
@@ -273,7 +286,8 @@ page's template. File and page trees and inline code are not affected.
 | `frontend_assets.php`       | Finds TipTap's constructs on a page and queues what they need |
 | `assets/unfurl.js` / `.css` | Link previews in the editor; card styles                |
 | `assets/unfurl-front.js`    | Plays a video card on the published page                |
-| `assets/tiptap.bundle.js`   | The editor itself — the shipped build                   |
+| `assets/tiptap.bundle.js`   | The editor itself — built from `build/src/`             |
+| `build/`                    | Source of the bundle and the script that builds it      |
 | `assets/editor.css`         | Editor chrome (toolbar, menus, bubble, node views)      |
 | `assets/content.css`        | Styles of what TipTap builds, no wrapper needed         |
 | `assets/prose.css` / `.js`  | Typography in `.wbce-prose`; highlighting, copy button  |
@@ -285,11 +299,37 @@ page's template. File and page trees and inline code are not affected.
 | `assets/marked.min.js`      | Markdown → HTML for the import dialog                   |
 | `assets/dompurify.min.js`   | Sanitising imported content                             |
 
-`tiptap.bundle.js` is the built bundle; there is no separate source tree in this
-repository, so changes are made in the bundle itself. Newer features are kept readable
-beside it: `assets/unfurl.js` plugs in through `WbceTiptap.api` and
-`WbceTiptap.extensions`. After changing any asset, raise
-the `?v=` number in `include.php` — browsers cache these files aggressively.
+After changing any asset, raise the `?v=` number in `include.php` — browsers cache these
+files aggressively.
+
+## Building the editor
+
+`assets/tiptap.bundle.js` is generated: change the files in `build/src/`, never the
+bundle. It takes Node.js 18 or newer.
+
+```bash
+cd build
+npm install
+npm run build
+```
+
+To keep `node_modules` out of the web root, install the packages elsewhere and point the
+`NODE_PATH` variable at that folder when running `node build.js`.
+
+| In `build/src/`   | What is in it                                                        |
+| ----------------- | -------------------------------------------------------------------- |
+| `index.js`        | The public API, `window.WbceTiptap`                                  |
+| `editor.js`       | `init()`: toolbar, menus, popovers, image handling, import, export   |
+| `nodes/`          | Toggle, callout, task list, code and tree blocks, tables, dragging   |
+| `highlight/`      | Languages of the code blocks, the HTT and JavaScript grammars        |
+| `image/`, `link/`, `ui/` | Captions, sizes, link and interface helpers, icons, emoji     |
+| `commands.js`     | The entries of the slash and insert menus                            |
+| `anchor.js`, `table-tools.js` | Anchors; moving and colouring table rows and columns     |
+| `markdown.js`, `clean-html.js` | Markdown export; cleaning imported HTML                 |
+| `i18n.js`         | English fallback texts; the translations are in `languages/`         |
+
+Add-ons such as `assets/unfurl.js` do not need a build: they plug in through
+`WbceTiptap.api` and `WbceTiptap.extensions`.
 
 ## Author
 

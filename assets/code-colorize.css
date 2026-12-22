@@ -3,7 +3,7 @@
  * Nothing is read from that module.
  *
  * A template chooses in templates/<template>/modules/tiptap_editor/ :
- *   code-colorize-dark         empty file: dark code blocks
+ *   code-colorize-dark         empty file: dark code blocks and trees
  *   code-colorize-classic      empty file: the colours used up to 1.4.0
  *   code-colorize-custom.css   own values. It is loaded last, so it only has to say
  *                              what differs — usually a few of the variables below.

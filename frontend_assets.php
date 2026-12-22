@@ -201,8 +201,11 @@ if (!function_exists('tiptap_editor_wysiwyg_assets')) {
             tiptap_queue_css('filetree.css');
             tiptap_queue_js('filetree.js');
         }
-        if (isset($kinds['code'])) {
+        // the colour scheme covers code blocks and both kinds of tree
+        if (isset($kinds['code']) || isset($kinds['filetree']) || isset($kinds['pagetree'])) {
             tiptap_queue_code_colors();
+        }
+        if (isset($kinds['code'])) {
             tiptap_queue_js('code-tokens.js');
             tiptap_queue_js('prose.js');   // highlighting, language badge, copy button
             tiptap_queue_code_font();

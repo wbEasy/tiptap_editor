@@ -92,7 +92,7 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=43">' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=45">' . "\n";
             // code colours, as the edited page's template chooses them
             foreach (tiptap_code_stylesheets(tiptap_editor_template()) as $css) {
                 echo '<link rel="stylesheet" href="' . $css['url'] . '?' . (int) @filemtime($css['path']) . '">' . "\n";
@@ -110,9 +110,9 @@ if (!function_exists('tiptap_instance')) {
             // preview with the very same code the frontend uses. Loaded before
             // the bundle: the node views call WbceFileTree.render() as soon as
             // the editor paints its first tree block.
-            echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=22">' . "\n";
-            echo '<script src="' . $modUrl . '/filetree.js?v=22"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=54"></script>' . "\n";
+            echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=31">' . "\n";
+            echo '<script src="' . $modUrl . '/filetree.js?v=29"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=56"></script>' . "\n";
             echo '<script src="' . $modUrl . '/marker.js?v=1"></script>' . "\n";
             // names and operators in code blocks (also used on the published page)
             echo '<script src="' . $modUrl . '/code-tokens.js?v=1"></script>' . "\n";

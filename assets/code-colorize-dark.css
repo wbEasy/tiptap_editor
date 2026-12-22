@@ -1,4 +1,5 @@
-/* code-colorize-dark.css — dark code blocks (CodeMirror's "wbce-night" colours)
+/* code-colorize-dark.css — dark code blocks (CodeMirror's "wbce-night" colours),
+ * file trees and page trees. Code inside a line of text stays as the page has it.
  * A template switches it on with an empty file
  *   templates/<template>/modules/tiptap_editor/code-colorize-dark
  * It is loaded on top of code-colorize.css.
@@ -50,4 +51,15 @@
   --wbce-code-added-bg:            rgba(46,160,67,.25);
   --wbce-code-removed:             #ffb3b0;
   --wbce-code-removed-bg:          rgba(248,81,73,.25);
+
+  /* file and page trees: the same box as a code block */
+  --wbce-tree-bg:                  var(--wbce-code-bg);
+  --wbce-tree-text:                var(--wbce-code-text);
+  --wbce-tree-border:              var(--wbce-code-border);
+  --wbce-tree-comment:             var(--wbce-code-comment);
+  --wbce-tree-badge-bg:            var(--wbce-code-badge-bg);
+  --wbce-tree-badge-text:          var(--wbce-code-badge-text);
+  --wbce-tree-scheme:              var(--wbce-code-scheme);
+  --wbce-tree-line:                #56719c;
+  --wbce-tree-icon-neutral:        #EBEBEB;   /* files without a language colour */
 }
