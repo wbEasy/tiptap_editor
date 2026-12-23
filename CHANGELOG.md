@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- Files are picked through the core's `include/MediaPicker` instead of the module's own
+  elFinder popup. Needs the MediaPicker of WBCE 1.7.0; without it the media entries are
+  left out. The option `mediaUrl` of `WbceTiptap.init()` is gone.
+
+---
+
 ## [1.5.0] - 2026-12-22
 
 ### FileTree and PageTree

@@ -48,10 +48,6 @@ if (!function_exists('tiptap_instance')) {
         // Every interface text, from languages/<LANGUAGE>.php (English where one is missing).
         // The HEX flags keep the JSON safe inside this inline <script>.
         $stringsJson = json_encode(tiptap_texts(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-        $mediaUrl  = (defined('WB_PATH') && is_dir(WB_PATH . '/modules/elfinder'))
-                   ? WB_URL . '/modules/elfinder/ef/elfinder_postmessage.php'
-                   : '';
-
         $editorId   = 'tiptap_' . preg_replace('/[^a-zA-Z0-9_]/', '_', $id);
         $textareaId = 'tiptap_ta_' . preg_replace('/[^a-zA-Z0-9_]/', '_', $id);
 
@@ -79,6 +75,14 @@ if (!function_exists('tiptap_instance')) {
             if (class_exists('I') && method_exists('I', 'loadPlugin')
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/LinkWidget/plugin.php')) {
                 I::loadPlugin('include/LinkWidget');
+            }
+            // The core's file picker. As plain tags, not through the asset queue:
+            // the editor also runs in bare popups that never print the queue.
+            // Optional: without it the media entries are left out.
+            $pickerConfig = WB_PATH . '/include/MediaPicker/MediaPickerConfig.php';
+            if (is_file($pickerConfig)) {
+                require_once $pickerConfig;
+                echo MediaPickerConfig::scriptTags();
             }
             // The core's modal (the image dialog: alt, title, caption). Optional: without it the
             // dialog opens with the editor's own fallback handling.
@@ -112,7 +116,7 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=32">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=31"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=56"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=57"></script>' . "\n";
             echo '<script src="' . $modUrl . '/marker.js?v=1"></script>' . "\n";
             // names and operators in code blocks (also used on the published page)
             echo '<script src="' . $modUrl . '/code-tokens.js?v=1"></script>' . "\n";
@@ -156,7 +160,6 @@ if (!function_exists('tiptap_instance')) {
       ftanName:   '{$ftanName}',
       lang:       '{$lang}',
       strings:    {$stringsJson},
-      mediaUrl:   '{$mediaUrl}',
     });
   }
   document.readyState === 'loading'

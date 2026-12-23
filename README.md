@@ -111,8 +111,8 @@ Images that arrive inside pasted HTML as `data:` URIs are uploaded the same way.
 upload fails, the editor says why and inserts nothing — it never falls back to
 embedding the picture in the text.
 
-If `modules/elfinder` is installed, the image button opens the elFinder picker through
-`ef/elfinder_postmessage.php`; without it, the button falls back to asking for a URL.
+The image menu and the image dialog pick files through the core's `include/MediaPicker`.
+Without it, or without a file manager, their media entries are left out.
 
 ### The image dialog: source, size, alt, title and caption
 

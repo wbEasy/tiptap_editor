@@ -40,7 +40,7 @@ import { rememberUi } from './state.js'
 // Builds one editor into options.editorId and keeps options.textareaId in sync.
 // Everything that needs this instance lives inside; self-contained parts are imported.
 export function init(options) {
-  let { editorId, textareaId, uploadUrl = "", ftan = "", ftanName = "ftan", lang = "en", mediaUrl = "" } = options;
+  let { editorId, textareaId, uploadUrl = "", ftan = "", ftanName = "ftan", lang = "en" } = options;
   let T = Object.assign({}, I18N.en, options.strings || {});
   rememberUi(T, lang);
   const textarea = document.getElementById(textareaId)
@@ -387,29 +387,16 @@ export function init(options) {
     }
     fileInput.value = "";
   });
-  // the media browser answers with a postMessage from its popup window
-  if (!window.__tiptapMediaListenerInstalled) {
-    window.__tiptapMediaListenerInstalled = true;
-    window.addEventListener("message", function(event) {
-      if (event.origin === window.location.origin && event.data && event.data.wbceMediaPick === true && typeof window.__tiptapMediaPending == "function") {
-        let pending = window.__tiptapMediaPending;
-        window.__tiptapMediaPending = null;
-        pending(event.data.url);
-      }
-    });
+  // The core's file picker (include/MediaPicker); without it, or without a file
+  // manager, the media entries are left out.
+  function hasMediaPicker() {
+    return !!(window.WbceMediaPicker && window.WbceMediaPicker.available());
   }
-  // `selected` preselects the current file in the media browser
-  function openElfinderBrowser(onSelect, selected) {
-    window.__tiptapMediaPending = onSelect;
-    let prev = mediaUrl;
-    if (selected) {
-      prev += (prev.indexOf("?") === -1 ? "?" : "&") + "select=" + encodeURIComponent(selected);
+  // `selected` preselects the current file in the picker
+  function openMediaPicker(onSelect, selected) {
+    if (hasMediaPicker()) {
+      window.WbceMediaPicker.open({ current: selected, onSelect: (url) => onSelect(url) });
     }
-    let width = 900;
-    let height = 600;
-    let left = Math.max(0, Math.round((screen.width - width) / 2));
-    let top = Math.max(0, Math.round((screen.height - height) / 2));
-    window.open(prev, "WbceTiptapMedia", "width=" + width + ",height=" + height + ",left=" + left + ",top=" + top + ",resizable=yes,scrollbars=yes");
   }
   // the stock link mark drops title and style, so keep them
   let LinkWithStyle = Link.extend({ addAttributes() {
@@ -503,7 +490,7 @@ export function init(options) {
     if (mediaButton) {
       mediaButton.addEventListener("click", () => {
         let current = srcInput.value.trim();
-        openElfinderBrowser((url) => {
+        openMediaPicker((url) => {
           if (url) {
             srcInput.value = url;
             load();
@@ -546,7 +533,7 @@ export function init(options) {
     modal.id = modalId;
     modal.className = "modal micromodal-slide";
     modal.setAttribute("aria-hidden", "true");
-    modal.innerHTML = '<div class="modal__overlay" tabindex="-1" data-micromodal-close><div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="ev-imd-title"><header class="modal__header"><h1 class="dialog__title" id="ev-imd-title">' + escapeHtml(strings.img_dialog || "Image") + '</h1><button type="button" class="modal__close" data-micromodal-close aria-label="' + escapeHtml(strings.img_cancel || "Cancel") + '">&times;</button></header><main class="modal__content ev-imd"><div class="tox-form__group"><label class="modal__label" for="ev-imd-src">' + escapeHtml(strings.img_source || "Source") + '</label><div class="ev-imd-row ev-imd-row-src"><input id="ev-imd-src" type="text" class="tox-textfield ev-imd-grow" autocomplete="off" spellcheck="false">' + (mediaUrl ? '<button type="button" class="ev-imd-icon" id="ev-imd-media" title="' + escapeHtml(strings.img_media || "Choose from the media library") + '" aria-label="' + escapeHtml(strings.img_media || "Choose from the media library") + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 7.26a2.005 2.005 0 0 0 -1.012 1.737v10c0 1.1 .9 2 2 2h10c.75 0 1.158 -.385 1.5 -1"/><path d="M17 7h.01"/><path d="M7 13l3.644 -3.644a1.21 1.21 0 0 1 1.712 0l3.644 3.644"/><path d="M15 12l1.644 -1.644a1.21 1.21 0 0 1 1.712 0l2.644 2.644"/></svg></button>' : "") + '</div></div><div class="tox-form__group"><label class="modal__label" for="ev-imd-alt">' + escapeHtml(strings.img_alt || "Alternative text (alt)") + '</label><input id="ev-imd-alt" type="text" class="tox-textfield" style="width:100%" autocomplete="off"><div class="ev-imd-hint">' + escapeHtml(strings.img_alt_hint || "Empty = decorative image: screen readers skip it.") + '</div></div><div class="tox-form__group"><div class="ev-imd-row"><div class="ev-imd-grow"><label class="modal__label" for="ev-imd-w">' + escapeHtml(strings.img_width || "Width") + '</label><input id="ev-imd-w" type="text" inputmode="numeric" class="tox-textfield" autocomplete="off"></div><div class="ev-imd-grow"><label class="modal__label" for="ev-imd-h">' + escapeHtml(strings.img_height || "Height") + '</label><input id="ev-imd-h" type="text" inputmode="numeric" class="tox-textfield" autocomplete="off"></div><button type="button" class="ev-imd-icon" id="ev-imd-lock" title="' + escapeHtml(strings.img_ratio || "Keep proportions") + '" aria-label="' + escapeHtml(strings.img_ratio || "Keep proportions") + '"></button></div></div><div class="tox-form__group"><label class="modal__label" for="ev-imd-title">' + escapeHtml(strings.img_title || "Title (tooltip)") + '</label><input id="ev-imd-title" type="text" class="tox-textfield" style="width:100%" autocomplete="off"></div><div class="tox-form__group"><label class="modal__label">' + escapeHtml(strings.img_caption || "Description (caption below the image)") + '</label><div class="ev-imd-tools"><button type="button" data-f="bold" title="' + escapeHtml(strings.img_bold || "Bold") + ' (Ctrl+B)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6z"/><path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7"/></svg></button><button type="button" data-f="italic" title="' + escapeHtml(strings.img_italic || "Italic") + ' (Ctrl+I)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l6 0"/><path d="M7 19l6 0"/><path d="M14 5l-4 14"/></svg></button><button type="button" data-f="code" title="' + escapeHtml(strings.img_code || "Code (variable, file name)") + ' (Ctrl+E)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg></button></div><div id="ev-imd-cap" class="ev-imd-cap" contenteditable="true" role="textbox" aria-multiline="true"></div></div></main><footer class="modal__footer"><button type="button" class="modal__btn modal__btn-primary" id="ev-imd-ok">' + escapeHtml(strings.img_save || "Apply") + '</button><button type="button" class="modal__btn" data-micromodal-close>' + escapeHtml(strings.img_cancel || "Cancel") + "</button></footer></div></div>";
+    modal.innerHTML = '<div class="modal__overlay" tabindex="-1" data-micromodal-close><div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="ev-imd-title"><header class="modal__header"><h1 class="dialog__title" id="ev-imd-title">' + escapeHtml(strings.img_dialog || "Image") + '</h1><button type="button" class="modal__close" data-micromodal-close aria-label="' + escapeHtml(strings.img_cancel || "Cancel") + '">&times;</button></header><main class="modal__content ev-imd"><div class="tox-form__group"><label class="modal__label" for="ev-imd-src">' + escapeHtml(strings.img_source || "Source") + '</label><div class="ev-imd-row ev-imd-row-src"><input id="ev-imd-src" type="text" class="tox-textfield ev-imd-grow" autocomplete="off" spellcheck="false">' + (hasMediaPicker() ? '<button type="button" class="ev-imd-icon" id="ev-imd-media" title="' + escapeHtml(strings.img_media || "Choose from the media library") + '" aria-label="' + escapeHtml(strings.img_media || "Choose from the media library") + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 7.26a2.005 2.005 0 0 0 -1.012 1.737v10c0 1.1 .9 2 2 2h10c.75 0 1.158 -.385 1.5 -1"/><path d="M17 7h.01"/><path d="M7 13l3.644 -3.644a1.21 1.21 0 0 1 1.712 0l3.644 3.644"/><path d="M15 12l1.644 -1.644a1.21 1.21 0 0 1 1.712 0l2.644 2.644"/></svg></button>' : "") + '</div></div><div class="tox-form__group"><label class="modal__label" for="ev-imd-alt">' + escapeHtml(strings.img_alt || "Alternative text (alt)") + '</label><input id="ev-imd-alt" type="text" class="tox-textfield" style="width:100%" autocomplete="off"><div class="ev-imd-hint">' + escapeHtml(strings.img_alt_hint || "Empty = decorative image: screen readers skip it.") + '</div></div><div class="tox-form__group"><div class="ev-imd-row"><div class="ev-imd-grow"><label class="modal__label" for="ev-imd-w">' + escapeHtml(strings.img_width || "Width") + '</label><input id="ev-imd-w" type="text" inputmode="numeric" class="tox-textfield" autocomplete="off"></div><div class="ev-imd-grow"><label class="modal__label" for="ev-imd-h">' + escapeHtml(strings.img_height || "Height") + '</label><input id="ev-imd-h" type="text" inputmode="numeric" class="tox-textfield" autocomplete="off"></div><button type="button" class="ev-imd-icon" id="ev-imd-lock" title="' + escapeHtml(strings.img_ratio || "Keep proportions") + '" aria-label="' + escapeHtml(strings.img_ratio || "Keep proportions") + '"></button></div></div><div class="tox-form__group"><label class="modal__label" for="ev-imd-title">' + escapeHtml(strings.img_title || "Title (tooltip)") + '</label><input id="ev-imd-title" type="text" class="tox-textfield" style="width:100%" autocomplete="off"></div><div class="tox-form__group"><label class="modal__label">' + escapeHtml(strings.img_caption || "Description (caption below the image)") + '</label><div class="ev-imd-tools"><button type="button" data-f="bold" title="' + escapeHtml(strings.img_bold || "Bold") + ' (Ctrl+B)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6z"/><path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7"/></svg></button><button type="button" data-f="italic" title="' + escapeHtml(strings.img_italic || "Italic") + ' (Ctrl+I)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l6 0"/><path d="M7 19l6 0"/><path d="M14 5l-4 14"/></svg></button><button type="button" data-f="code" title="' + escapeHtml(strings.img_code || "Code (variable, file name)") + ' (Ctrl+E)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg></button></div><div id="ev-imd-cap" class="ev-imd-cap" contenteditable="true" role="textbox" aria-multiline="true"></div></div></main><footer class="modal__footer"><button type="button" class="modal__btn modal__btn-primary" id="ev-imd-ok">' + escapeHtml(strings.img_save || "Apply") + '</button><button type="button" class="modal__btn" data-micromodal-close>' + escapeHtml(strings.img_cancel || "Cancel") + "</button></footer></div></div>";
     document.body.appendChild(modal);
     let altInput = modal.querySelector("#ev-imd-alt");
     let titleInput = modal.querySelector("#ev-imd-title");
@@ -776,8 +763,8 @@ export function init(options) {
       });
       img.addEventListener("dblclick", (e) => {
         e.preventDefault();
-        if (mediaUrl) {
-          openElfinderBrowser((url) => {
+        if (hasMediaPicker()) {
+          openMediaPicker((url) => {
             if (!(!url || typeof getPos != "function")) {
               editor.chain().focus().setNodeSelection(getPos()).updateAttributes("image", { src: url }).run();
             }
@@ -816,7 +803,7 @@ export function init(options) {
     const SVG_FILE   = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13,2 13,9 20,9"/></svg>'
     const SVG_URL    = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
     const SVG_MEDIA  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
-    const mediaItem  = mediaUrl
+    const mediaItem  = hasMediaPicker()
       ? '<div class="ev-menu-item" data-i="media"><div class="ev-mi-icon">' + SVG_MEDIA + '</div><div class="ev-mi-title">' + T.img_media + '</div></div>'
       : ''
     imageEl.innerHTML =
@@ -834,7 +821,7 @@ export function init(options) {
       e2.addEventListener('click', () => {
         const k = e2.dataset.i; closeMenu(imageEl, out)
         if      (k === 'file')  fileInput.click()
-        else if (k === 'media') openElfinderBrowser(url => { if (url) editor.chain().focus().setImage({ src: url }).run() })
+        else if (k === 'media') openMediaPicker(url => { if (url) editor.chain().focus().setImage({ src: url }).run() })
         else { const url = window.prompt(T.img_url_prompt, 'https://'); if (url && url.trim()) editor.chain().focus().setImage({ src: url.trim() }).run() }
       })
     })
