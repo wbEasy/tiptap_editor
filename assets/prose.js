@@ -11,8 +11,9 @@
  * or from a rendered Markdown document. Nothing is fetched from a CDN.
  *
  * Resolution order: an already loaded window.hljs wins (nothing is fetched
- * twice), otherwise the file is loaded from MarkdownWbce. The URL is derived
- * from this script's own src, so it follows the installation wherever it lives.
+ * twice), otherwise the file is loaded from MarkdownWbce. The root of the
+ * installation comes from this script's own src: in the module, a template's copy,
+ * or WBCE's asset cache (cache/assets/), like in filetree.js.
  * Should MarkdownWbce be missing, code blocks simply stay uncoloured — the
  * language badge and the copy button do not depend on highlight.js.
  *
@@ -33,13 +34,10 @@
   var CODE = '.wbce-prose pre, pre[data-wbce-tiptap="code"]';
 
   var HLJS_URL = (function () {
-    var me = document.currentScript && document.currentScript.src;
-    if (!me) return '';
-    var url = me.replace(
-      /\/(?:templates\/[^\/]+\/)?modules\/tiptap_editor\/(?:assets\/)?prose\.js(?:\?.*)?$/,
-      '/modules/MarkdownWbce/layout/vendor/hljs/highlight.min.js'
-    );
-    return url === me ? '' : url;   // unexpected layout - rather nothing than the wrong file
+    var src  = document.currentScript ? document.currentScript.src : '';
+    var root = src.replace(/\/(?:templates\/[^\/]+\/modules|modules|cache)\/.*$/, '');
+    // unexpected layout - rather nothing than the wrong file
+    return root !== src ? root + '/modules/MarkdownWbce/layout/vendor/hljs/highlight.min.js' : '';
   }());
 
   var SVG_COPY  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';

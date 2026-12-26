@@ -12,6 +12,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Files are picked through the core's `include/MediaPicker` instead of the module's own
   elFinder popup. Needs the MediaPicker of WBCE 1.7.0; without it the media entries are
   left out. The option `mediaUrl` of `WbceTiptap.init()` is gone.
+### Fixed
+
+- Code blocks on the published page had no colours when the Asset Optimizer was on:
+  `prose.js` did not find highlight.js from its own address in `cache/assets/`. It now
+  looks for the root of the installation the way `filetree.js` does.
 
 ---
 
