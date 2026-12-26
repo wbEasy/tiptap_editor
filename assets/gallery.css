@@ -1,0 +1,49 @@
+/* gallery.css — image galleries on the published page
+ * Arrangement, columns and place of the description stand at the gallery itself
+ * (data-layout, data-cols, data-caption). A template changes gap and columns with
+ * --gap and --cols on .ev-gallery, in gallery_overrides.css.
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ */
+.ev-gallery { --cols: 3; --gap: 10px; margin: 0 0 1.2em; }
+.ev-gallery[data-cols="2"] { --cols: 2; }
+.ev-gallery[data-cols="4"] { --cols: 4; }
+.ev-gallery[data-cols="5"] { --cols: 5; }
+.ev-gallery-item { position: relative; margin: 0; min-width: 0; }
+.ev-gallery-item a { display: block; overflow: hidden; border-radius: 6px; background: #eceff1; cursor: zoom-in; }
+.ev-gallery-item a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.ev-gallery .ev-gallery-item img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; transition: transform .35s; }
+.ev-gallery-item a:hover img { transform: scale(1.035); }
+.ev-gallery-item figcaption { margin: 0; padding: 6px 2px 4px; font-size: .86em; line-height: 1.4; color: #4b5259; text-align: left; }
+
+/* grid: the square previews */
+.ev-gallery[data-layout=grid], .ev-gallery[data-layout=lead] { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); }
+.ev-gallery[data-layout=grid] img, .ev-gallery[data-layout=lead] img { aspect-ratio: 1; object-fit: cover; }
+
+/* rows: the whole images, every row of one height and full width */
+.ev-gallery[data-layout=rows] { display: flex; flex-wrap: wrap; gap: var(--gap); --rh: calc(520px / var(--cols)); }
+.ev-gallery[data-layout=rows]::after { content: ""; flex: 1000 1 0; }
+.ev-gallery[data-layout=rows] .ev-gallery-item { flex: var(--r) 1 calc(var(--r) * var(--rh)); max-width: calc(var(--r) * var(--rh) * 1.7); }
+.ev-gallery[data-layout=rows] img { aspect-ratio: var(--r); object-fit: cover; }
+
+/* masonry: the whole images, in columns */
+.ev-gallery[data-layout=masonry] { columns: var(--cols); column-gap: var(--gap); }
+.ev-gallery[data-layout=masonry] .ev-gallery-item { break-inside: avoid; margin-bottom: var(--gap); }
+
+/* lead: the first image is large */
+.ev-gallery[data-layout=lead] .ev-gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.ev-gallery[data-layout=lead] .ev-gallery-item:first-child a { height: 100%; }
+.ev-gallery[data-layout=lead] .ev-gallery-item:first-child img { height: 100%; }
+.ev-gallery[data-layout=lead]:not([data-caption=below]) .ev-gallery-item:first-child { display: grid; }
+
+/* description */
+.ev-gallery[data-caption=none] figcaption { display: none; }
+.ev-gallery[data-caption=hover] figcaption { position: absolute; inset: auto 0 0; padding: 22px 12px 9px; border-radius: 0 0 6px 6px; background: linear-gradient(transparent, rgba(0,0,0,.78)); color: #fff; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.ev-gallery[data-caption=hover] .ev-gallery-item:is(:hover, :focus-within) figcaption { opacity: 1; }
+@media (hover: none) { .ev-gallery[data-caption=hover] figcaption { opacity: 1; } }
+@media (max-width: 600px) { .ev-gallery { --cols: 2 !important; } .ev-gallery[data-layout=rows] { --rh: 120px; } }
+@media (prefers-reduced-motion: reduce) { .ev-gallery .ev-gallery-item img { transition: none; } .ev-gallery-item a:hover img { transform: none; } }

@@ -37,8 +37,38 @@ if (!function_exists('tiptap_editor_template')) {
     }
 }
 
+if (!function_exists('tiptap_gallery_config')) {
+    /**
+     * What the gallery needs to reach the server; null if this user may not put
+     * images there, then the editor does not offer galleries.
+     */
+    function tiptap_gallery_config(?int $sectionId): ?array
+    {
+        require_once __DIR__ . '/GalleryFiles.php';
+        $sectionId ??= (int) ($GLOBALS['section_id'] ?? 0);
+        $admin = ($GLOBALS['admin'] ?? null) instanceof Admin ? $GLOBALS['admin'] : new Admin();
+        $files = static fn (string $path, string $url, string ...$names): array => array_map(
+            static fn (string $name): string => $url . $name . '?' . (int) @filemtime($path . $name),
+            $names
+        );
+        return !TiptapGalleryFiles::mayUse($admin, $sectionId) ? null : [
+            'url'     => WB_URL . '/modules/tiptap_editor/gallery.php',
+            'section' => $sectionId,
+            'chunk'   => MediaUpload::chunkSize(),
+            'editor'  => [                               // loaded when an image is edited
+                'WbeSelect'       => $files(WB_PATH . '/include/wbeSelect/', WB_URL . '/include/wbeSelect/', 'wbeSelect.css', 'wbeSelect.js'),
+                'WbceMediaEditor' => $files(ADMIN_PATH . '/media/', ADMIN_URL . '/media/', 'media-icons.css', 'media-edit.css', 'media-edit.js'),
+            ],
+        ];
+    }
+}
+
 if (!function_exists('tiptap_instance')) {
-    function tiptap_instance($name, $id, $content, $width = '100%', $height = '400px', $toolbar = '')
+    /**
+     * @param int|null $sectionId section whose folder takes the images of galleries;
+     *                            null = the one being edited, 0 = none
+     */
+    function tiptap_instance($name, $id, $content, $width = '100%', $height = '400px', $toolbar = '', ?int $sectionId = null)
     {
         static $assetsLoaded = false;
 
@@ -65,6 +95,7 @@ if (!function_exists('tiptap_instance')) {
         // modify.php already ran htmlspecialchars() before passing $content here.
         // Decode once so we have raw HTML, then encode exactly once for the textarea.
         $safeContent = htmlspecialchars(htmlspecialchars_decode($content, ENT_QUOTES), ENT_QUOTES, 'UTF-8');
+        $galleryJson = json_encode(tiptap_gallery_config($sectionId), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
         $stickyTop = DEFAULT_THEME == 'wbce_flat_theme' ? '100' : '-8';
 
         if (!$assetsLoaded) {
@@ -116,13 +147,17 @@ if (!function_exists('tiptap_instance')) {
             // the editor paints its first tree block.
             echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=32">' . "\n";
             echo '<script src="' . $modUrl . '/filetree.js?v=31"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=57"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/marker.js?v=1"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=58"></script>' . "\n";
+            echo '<script src="' . $modUrl . '/marker.js?v=2"></script>' . "\n";
             // names and operators in code blocks (also used on the published page)
             echo '<script src="' . $modUrl . '/code-tokens.js?v=1"></script>' . "\n";
             // link previews: plugs into the bundle, so it comes right after it
             echo '<link rel="stylesheet" href="' . $modUrl . '/unfurl.css?v=1">' . "\n";
             echo '<script src="' . $modUrl . '/unfurl.js?v=1"></script>' . "\n";
+            // galleries: the same, and the backend's messages for "Undo"
+            echo '<link rel="stylesheet" href="' . $modUrl . '/gallery-editor.css?v=1">' . "\n";
+            echo '<script src="' . $modUrl . '/gallery.js?v=1"></script>' . "\n";
+            Alerts::ensureToastAssets();
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
                  'var top=0;' .
@@ -160,6 +195,7 @@ if (!function_exists('tiptap_instance')) {
       ftanName:   '{$ftanName}',
       lang:       '{$lang}',
       strings:    {$stringsJson},
+      gallery:    {$galleryJson},
     });
   }
   document.readyState === 'loading'
@@ -189,6 +225,7 @@ if (!function_exists('tiptap_frontend_assets')) {
         tiptap_queue_css('unfurl.css');
         tiptap_queue_css('prose.css');
         tiptap_queue_js('unfurl-front.js');
+        tiptap_queue_gallery();
         tiptap_queue_js('code-tokens.js');
         tiptap_queue_js('prose.js');
         tiptap_queue_code_font();
@@ -225,7 +262,8 @@ if (!function_exists('tiptap_editor_wysiwyg_render')) {
             $content,
             (string) ($opts['width']  ?? '100%'),
             (string) ($opts['height'] ?? '400px'),
-            (string) ($opts['config'] ?? '')
+            (string) ($opts['config'] ?? ''),
+            isset($opts['section_id']) ? (int) $opts['section_id'] : null
         );
         return (string) ob_get_clean();
     }

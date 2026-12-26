@@ -1,0 +1,127 @@
+/* gallery-editor.css — the gallery block in the editor (gallery.js)
+ *
+ * @package      tiptap_editor
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE.md)
+ * @link         https://github.com/wbEasy/tiptap_editor
+ */
+.evg { position: relative; margin: 14px 0; border: 1px solid var(--ev-border-st); border-radius: 10px; background: #fff; font-family: var(--ev-font); font-size: 14px; line-height: 1.4; color: var(--ev-text); container-type: inline-size; }
+.evg.is-selected { outline: 2px solid var(--ev-accent); outline-offset: 2px; }
+.evg.is-empty { border: 0; }
+.evg button { min-height: 0; margin: 0; font-family: inherit; }      /* not what the backend theme gives every button */
+.evg button:focus-visible, .evg input:focus-visible { outline: 2px solid var(--ev-accent); outline-offset: 1px; }
+.evg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--ev-border); }
+.evg-head:empty { display: none; }
+.evg-title { display: flex; align-items: baseline; gap: 8px; }
+.evg-title span, .evg-where { color: #646b73; font-variant-numeric: tabular-nums; }
+.evg-tools, .evg-pair { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.evg-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid var(--ev-border-st); border-radius: 8px; background: #fff; color: var(--ev-text); font-size: 14px; font-weight: 500; cursor: pointer; }
+.evg-btn:hover { background: var(--ev-hover); }
+.evg-btn.is-main { background: var(--ev-accent-dark); border-color: var(--ev-accent-dark); color: #fff; }
+.evg-btn.is-main:hover { background: #01701f; }
+.evg-btn.is-small { height: 32px; padding: 0 10px; font-size: 13px; }
+.evg-icon { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #646b73; cursor: pointer; }
+.evg-icon:hover:not(:disabled) { background: var(--ev-hover); color: var(--ev-text); }
+.evg-icon:disabled { opacity: .3; cursor: default; }
+.evg-danger:hover:not(:disabled) { background: #fdecea; color: #b3261e; }
+.evg-switch { display: flex; padding: 2px; border-radius: 8px; background: var(--ev-hover); }
+.evg-switch button { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: #646b73; cursor: pointer; }
+.evg-switch .is-on { background: #fff; color: var(--ev-text); box-shadow: 0 1px 3px rgba(20,28,40,.18); }
+
+.evg:focus { outline: none; }
+/* button in the backend's message, as in admin/media/media.css */
+.toast .evg-undo { margin: 0 22px 0 12px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.toast .evg-undo:hover { background: rgba(0,0,0,.08); }
+
+/* empty: the drop area */
+.evg-zone { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 20px; border: 2px dashed var(--ev-border-st); border-radius: 12px; background: #fafbfc; text-align: center; }
+.evg-zone > .evg-icon { position: absolute; top: 8px; right: 8px; }
+.evg-zone-icon { color: var(--ev-accent-dark); line-height: 0; }
+.evg-zone-text { display: grid; gap: 2px; }
+.evg-zone-text strong { font-size: 16px; }
+.evg-zone-text span { color: #646b73; }
+.evg-pair { justify-content: center; }
+.evg.is-over .evg-zone { border-color: var(--ev-accent); background: var(--ev-accent-soft); }
+.evg.is-over:not(.is-empty)::after { content: attr(data-drop); position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; border: 2px dashed var(--ev-accent); border-radius: 10px; background: rgba(233,248,238,.92); font-size: 16px; font-weight: 600; color: var(--ev-accent-dark); pointer-events: none; }
+
+/* tiles */
+.evg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; padding: 14px; }
+.evg-tile { position: relative; aspect-ratio: 1; border-radius: 8px; cursor: grab; }
+.evg-pick { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 8px; background: #eef0f2; overflow: hidden; cursor: inherit; }
+.ev-prose .evg img { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.evg-tile.is-on .evg-pick { outline: 3px solid var(--ev-accent); outline-offset: 1px; }
+.evg-x { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(20,24,28,.72); color: #fff; cursor: pointer; opacity: 0; }
+.evg-tile:hover .evg-x, .evg-x:focus-visible, .evg-tile.is-on .evg-x { opacity: 1; }
+.evg-x:hover { background: #b3261e; }
+@media (hover: none) { .evg-x { opacity: 1; } }
+.evg-flag { position: absolute; left: 5px; top: 5px; padding: 2px 6px; border-radius: 5px; background: #ffe9b3; color: #5c4100; font-size: 11px; font-weight: 600; line-height: 1.3; pointer-events: none; }
+.evg-edits { position: absolute; right: 5px; bottom: 5px; display: flex; gap: 4px; }
+.evg-mini { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: rgba(255,255,255,.94); color: #2b3137; box-shadow: 0 1px 4px rgba(20,28,40,.35); cursor: pointer; }
+.evg-mini:hover:not(:disabled) { background: var(--ev-accent-dark); color: #fff; }
+.evg-mini:disabled { color: #a0a6ad; cursor: not-allowed; }
+.evg .is-drag { opacity: .35; }
+.evg .is-busy { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 80px; padding: 8px; box-sizing: border-box; background: #f4f6f7; color: #646b73; font-size: 12px; cursor: default; }
+.evg .is-busy span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.evg .is-busy i { width: 22px; height: 22px; box-sizing: border-box; border: 3px solid var(--ev-border-st); border-top-color: var(--ev-accent); border-radius: 50%; animation: evg-turn .8s linear infinite; }
+@keyframes evg-turn { to { transform: rotate(1turn); } }
+
+/* the selected image */
+.evg-detail { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; padding: 14px; border-top: 1px solid var(--ev-border); background: #fafbfc; border-radius: 0 0 10px 10px; }
+.evg-side { display: grid; gap: 12px; align-content: start; }
+.evg-ver { display: grid; gap: 6px; }
+.evg-ver .evg-btn { justify-content: center; padding: 0 8px; white-space: nowrap; }
+.evg-ver.is-thumb { grid-template-columns: 40px minmax(0, 1fr); align-items: center; }
+.evg-ver.is-thumb .evg-big { aspect-ratio: 1; }
+.evg-ver.is-thumb .evg-btn { font-size: 12.5px; gap: 5px; }
+.evg-btn:disabled { opacity: .5; cursor: not-allowed; }
+.evg-btn.is-open { background: var(--ev-hover); }
+.evg-look { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 14px; border-bottom: 1px solid var(--ev-border); background: #fafbfc; }
+.evg-opt { display: grid; gap: 4px; }
+.evg-opt > span { font-size: 12.5px; color: #4b5259; }
+.evg-switch.is-text { flex-wrap: wrap; width: fit-content; }
+.evg-switch.is-text button { display: inline-flex; align-items: center; gap: 6px; width: auto; min-width: 32px; justify-content: center; padding: 0 10px; font-size: 13px; }
+.evg-big { aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; background: #e8ebee; }
+.ev-prose .evg-big img { object-fit: contain; }
+.evg-bar { display: flex; align-items: center; margin-bottom: 4px; }
+.evg-where { flex: none; }
+.evg-name { min-width: 0; }
+.evg-bar .evg-name { flex: 1; margin: 0 8px; }
+.evg .evg-name-show { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; margin-left: -6px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #4b5259; font-size: 13px; cursor: pointer; }
+.evg-name-show span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.evg-name-show svg { flex: none; }
+.evg-name-show:hover { background: var(--ev-hover); color: var(--ev-text); }
+.evg-name-line { display: flex; align-items: center; gap: 4px; max-width: 420px; }
+.evg-name-line input { flex: 1; min-width: 0; height: 30px; box-sizing: border-box; margin: 0; padding: 0 8px; border: 1px solid #c3c8ce; border-radius: 6px; background: #fff; color: var(--ev-text); font: 13px var(--ev-font); }
+.evg-name-ext { color: #646b73; font-size: 13px; }
+.evg-name-fixed { color: #4b5259; font-size: 13px; overflow-wrap: anywhere; }
+.evg-name small { display: block; margin-top: 4px; color: #646b73; font-size: 12px; line-height: 1.35; }
+.evg-name.is-bad input { border-color: #b3261e; }
+.evg-name.is-bad small { color: #b3261e; }
+.evg-fields { display: grid; gap: 10px; min-width: 0; }
+.evg-field { display: grid; gap: 4px; }
+.evg-field span { font-size: 13px; font-weight: 600; }
+.evg-field input { width: 100%; height: 36px; box-sizing: border-box; margin: 0; padding: 0 10px; border: 1px solid #c3c8ce; border-radius: 7px; background: #fff; color: var(--ev-text); font: 14px var(--ev-font); }
+.evg-field input::placeholder { color: #737a82; }
+
+/* list */
+.evg-list { display: grid; }
+.evg-row { display: grid; grid-template-columns: 22px 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 10px 12px 8px; background: #fff; }
+.evg-row + .evg-row { border-top: 1px solid var(--ev-border); }
+.evg-row:last-child { border-radius: 0 0 10px 10px; }
+.evg-grip { color: #8a9097; cursor: grab; line-height: 0; }
+.evg-row-pic { position: relative; height: 84px; border-radius: 8px; overflow: hidden; background: #eef0f2; }
+.evg-row .evg-fields { gap: 6px; }
+.evg-row .evg-field { grid-template-columns: 88px minmax(0, 1fr); align-items: center; }
+.evg-row .evg-field span { font-weight: 500; color: #4b5259; line-height: 1.2; }
+.evg-row-tools { display: flex; flex-wrap: wrap; width: 96px; }
+.evg-note:not(:empty) { padding: 9px 14px; border-top: 1px solid var(--ev-border); color: #4b5259; font-size: 13px; }
+@container (max-width: 600px) {
+  .evg-row { grid-template-columns: 22px 72px minmax(0, 1fr); }
+  .evg-row-pic { height: 72px; align-self: start; }
+  .evg-row .evg-field { grid-template-columns: 1fr; }
+  .evg-row-tools { grid-column: 3; width: auto; }
+  .evg-detail { grid-template-columns: 1fr; }
+  .evg-side { max-width: 230px; }
+}
+@media (prefers-reduced-motion: reduce) { .evg .is-busy i { animation-duration: 3s; } }

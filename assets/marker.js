@@ -25,7 +25,7 @@
     var classes = match ? match[1].split(/\s+/) : [];
     var has = function (c) { return classes.indexOf(c) !== -1; };
     switch (name) {
-      case 'div':     return has('ev-callout') ? 'callout' : (has('ev-link') ? 'link' : '');
+      case 'div':     return has('ev-callout') ? 'callout' : (has('ev-link') ? 'link' : (has('ev-gallery') ? 'gallery' : ''));
       case 'details': return has('ev-toggle') ? 'toggle' : '';
       case 'figure':  return has('ev-figure') ? 'figure' : '';
       case 'ul':      return /(?:^|\s)data-type\s*=\s*"taskList"/.test(attributes) ? 'tasks' : '';

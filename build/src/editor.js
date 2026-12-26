@@ -255,7 +255,7 @@ export function init(options) {
   /* ----- TipTap extensions ----- */
   const CodeBlock = makeCodeBlock()
   const Task      = makeTask()
-  const COMMANDS  = makeCommands(T)
+  const COMMANDS  = makeCommands(T, !!(options.gallery && window.WbceTiptap.galleryLoaded))
 
   /* Slash command suggestion */
   function slashRenderer() {
@@ -1034,6 +1034,7 @@ export function init(options) {
       uploadUrl,
       ftan,
       ftanName,
+      gallery: options.gallery || null,
       editLink: () => setLink(),
       openLink: (after) => followLink(after),
     }))],
@@ -1735,7 +1736,7 @@ export function init(options) {
   function updateBubble() {
     let { empty } = editor.state.selection;
     let onLink = editor.isActive("link");
-    if (empty && !onLink || !editor.isFocused || editor.isActive("codeBlock") || slashEl.classList.contains("open") || linkEl.classList.contains("open")) {
+    if (empty && !onLink || !editor.isFocused || editor.isActive("codeBlock") || editor.isActive("gallery") || slashEl.classList.contains("open") || linkEl.classList.contains("open")) {
       bubbleEl.classList.remove("open");
       return;
     }

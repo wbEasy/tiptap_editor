@@ -1,6 +1,7 @@
 import { TI } from './ui/icons.js'
 
-export function makeCommands(T) {
+// withGallery: the user may add images and assets/gallery.js is there
+export function makeCommands(T, withGallery) {
   return [
   {
     id: "h1",
@@ -106,6 +107,14 @@ export function makeCommands(T) {
     keys: ["image", "img"],
     apply: (c, openImg) => (setTimeout(() => openImg(), 0), c),
   },
+  ...(withGallery ? [{
+    id: "gallery",
+    icon: TI.gallery,
+    title: T.cmd_gallery,
+    hint: T.key_gallery,
+    keys: ["gallery", "galerie", "images", "bilder", "photos", "fotos", "album"],
+    apply: (c) => c.setGallery(),
+  }] : []),
   {
     id: "divider",
     icon: TI.divider,

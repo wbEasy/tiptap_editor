@@ -38,6 +38,9 @@ export function mdBlock(n) {
       }
       return markdown + "\n\n";
     }
+    case "gallery":
+      return (n.attrs.items || []).map((it) =>
+        "![" + (it.alt || it.text || "").replace(/[[\]]/g, "\\$&") + "](" + it.src + (it.text ? ' "' + it.text.replace(/"/g, '\\"') + '"' : "") + ")\n\n").join("");
     case "toggle": {
       let sum = n.content && n.content[0] && n.content[0].content ? mdInline(n.content[0].content) : "";
       let body = n.content && n.content[1] ? mdBlocks(n.content[1].content || []).trim() : "";

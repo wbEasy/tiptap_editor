@@ -184,6 +184,16 @@ if (!function_exists('tiptap_editor_wysiwyg_assets')) {
         }
     }
 
+    /** Galleries and the lightbox their images open in. */
+    function tiptap_queue_gallery(): void
+    {
+        tiptap_queue_css('gallery.css');
+        if (class_exists('I') && is_file(WB_PATH . '/include/litebox/plugin.json')) {
+            I::loadPlugin('include/litebox');
+            tiptap_queue_js('gallery-front.js');
+        }
+    }
+
     /** Called by WysiwygEditor::frontendAssets() with the finished page. */
     function tiptap_editor_wysiwyg_assets(string $html): void
     {
@@ -196,6 +206,9 @@ if (!function_exists('tiptap_editor_wysiwyg_assets')) {
         if (isset($kinds['link'])) {
             tiptap_queue_css('unfurl.css');
             tiptap_queue_js('unfurl-front.js');
+        }
+        if (isset($kinds['gallery'])) {
+            tiptap_queue_gallery();
         }
         if (isset($kinds['filetree']) || isset($kinds['pagetree'])) {
             tiptap_queue_css('filetree.css');
@@ -228,7 +241,7 @@ if (!function_exists('tiptap_editor_wysiwyg_assets')) {
                 $classes = preg_match('/(?:^|\s)class\s*=\s*"([^"]*)"/', $attributes, $c) ? preg_split('/\s+/', $c[1]) : [];
                 $has     = static fn(string $class): bool => in_array($class, $classes, true);
                 $kind    = match (strtolower($name)) {
-                    'div'     => $has('ev-callout') ? 'callout' : ($has('ev-link') ? 'link' : ''),
+                    'div'     => $has('ev-callout') ? 'callout' : ($has('ev-link') ? 'link' : ($has('ev-gallery') ? 'gallery' : '')),
                     'details' => $has('ev-toggle') ? 'toggle' : '',
                     'figure'  => $has('ev-figure') ? 'figure' : '',
                     'ul'      => preg_match('/(?:^|\s)data-type\s*=\s*"taskList"/', $attributes) ? 'tasks' : '',

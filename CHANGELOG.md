@@ -7,11 +7,31 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Image galleries: `/gallery` in an empty line. Images come from the computer (button or
+  drag and drop, several at once) or from the media library; they can be sorted, renamed,
+  given an alternative text and a description, and edited with the media library's image
+  editor, the image and its square thumbnail separately and always from the original.
+  Taking out an image or the whole gallery can be undone from the message that appears.
+- Every gallery has its own arrangement (grid, large first image, rows, masonry), number
+  of columns and place for the descriptions. On the published page the images open in
+  `include/litebox`; `gallery.css` and `gallery-front.js` are loaded by themselves.
+- Galleries are offered only to users with the right to upload; others see the ones in the
+  text and can change their order and texts. Markdown export writes a gallery as images.
+- `gallery.php` and `GalleryFiles.php`: images are kept per section in `media/tiptap/sid_<section_id>/`
+  in three versions: `name__original`, `name` and `name_thmb`. Files picked from the
+  media library are copied, never changed. Images nothing uses any more are removed
+  after a day at the earliest, into the media library's trash if it is on.
+- `tiptap_instance()` takes a section id as its last parameter, `WysiwygEditor` the
+  option `section_id`; without it the section being edited counts.
+
 ### Changed
 
 - Files are picked through the core's `include/MediaPicker` instead of the module's own
   elFinder popup. Needs the MediaPicker of WBCE 1.7.0; without it the media entries are
   left out. The option `mediaUrl` of `WbceTiptap.init()` is gone.
+
 ### Fixed
 
 - Code blocks on the published page had no colours when the Asset Optimizer was on:

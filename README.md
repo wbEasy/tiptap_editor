@@ -122,6 +122,32 @@ The lock next to the size keeps the picture's proportions (only `width` is store
 a ratio of your own: the image gets `width`, `height` and an `aspect-ratio` style. A caption turns the image into
 `<figure class="ev-figure"><img …><figcaption>…</figcaption></figure>`; without one it stays a plain `<img>`.
 
+## Galleries
+
+`/gallery` inserts an empty gallery. Drop images on it, or choose them from the computer
+or the media library; the user needs the right to upload media, else the entry is missing.
+
+Every image has three versions in `media/tiptap/sid_<section_id>/`:
+
+| File                  | What it is                                                       |
+| --------------------- | ---------------------------------------------------------------- |
+| `name__original.ext`  | the upload, at most 2000 × 2000 px, never overwritten            |
+| `name.ext`            | the image of the page and the lightbox, at most 1600 × 1600 px   |
+| `name_thmb.ext`       | the square thumbnail, 400 × 400 px                               |
+
+The format is AVIF, WebP or that of the upload, whatever the server can do first. SVG and
+animated images stay as they are, one file that cannot be edited. Files of the media library
+are copied, never changed. Both edit buttons start from the original. A changed image keeps
+its file name, so a published page shows it at once, before the text is saved. Renaming
+renames all three versions. Images that nothing uses any more are removed after a day at the
+earliest.
+
+The gallery says itself how it looks: `data-layout` (`grid`, `lead`, `rows`, `masonry`),
+`data-cols` (2 to 5) and `data-caption` (`hover`, `below`, `none`). `rows` and `masonry` show
+the whole images, `grid` the thumbnails. The images open in the core's `include/litebox`;
+without it the links lead to the image file. A template adapts the styles in
+`gallery_overrides.css` (see below for where), for example `.ev-gallery { --gap: 4px; }`.
+
 ## Link previews
 
 A web link can be shown in four ways. A small menu appears at the link or card (hover,
@@ -284,6 +310,9 @@ trees stay light; `--wbce-tree-*` in your custom file recolours them on their ow
 | `languages/*.php`           | All interface texts and error messages, one file per language |
 | `upload.php`                | Paste/drop image endpoint                               |
 | `unfurl.php` / `unfurl_lib.php` | Link preview endpoint and its guarded page reader   |
+| `gallery.php` / `GalleryFiles.php` | Gallery endpoint; the three versions of every image |
+| `assets/gallery.js` / `gallery-editor.css` | Galleries in the editor                   |
+| `assets/gallery.css` / `gallery-front.js` | Galleries on the published page            |
 | `frontend_assets.php`       | Finds TipTap's constructs on a page and queues what they need |
 | `assets/unfurl.js` / `.css` | Link previews in the editor; card styles                |
 | `assets/unfurl-front.js`    | Plays a video card on the published page                |
