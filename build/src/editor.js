@@ -25,6 +25,7 @@ import { makeCommands } from './commands.js'
 import { PEN_ICON, captionNode, cleanCaption, toggleCaptionCode } from './image/caption.js'
 import { linkParent, safeHref } from './link/href.js'
 import { applyRatio, scaledHeight } from './image/size.js'
+import { isSvgCode, svgFile } from './image/svg.js'
 import { EMOJI_CATS, EMOJI_LS_KEY, EMOJI_LS_MAX, EMOJI_SEARCH } from './ui/emoji.js'
 import { lowlight } from './highlight/languages.js'
 import { ListDrag } from './nodes/list-drag.js'
@@ -979,6 +980,20 @@ export function init(options) {
       handleKeyDown: (view, event) => event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey ? (event.preventDefault(), event.shiftKey ? editor.commands.liftListItem("taskItem") || editor.commands.liftListItem("listItem") : editor.commands.sinkListItem("taskItem") || editor.commands.sinkListItem("listItem"), true) : false,
       handlePaste: (view, event) => {
         let files = event.clipboardData && event.clipboardData.files;
+        // SVG code becomes an image, before a PNG of the same drawing. It stays text
+        // in code and with Ctrl+Shift+V (the rule ProseMirror has for plain text).
+        let text = event.clipboardData && event.clipboardData.getData("text/plain");
+        if (isSvgCode(text)) {
+          let { $from } = view.state.selection;
+          let marks = view.state.storedMarks || $from.marks();
+          let plain = view.input.shiftKey && view.input.lastKeyCode !== 45;
+          if (plain || $from.parent.type.spec.code || marks.some((mark) => mark.type.spec.code || mark.type.name === "code")) return false;
+          let svg = svgFile(text);
+          if (svg) {
+            uploadImage(svg, null);
+            return true;
+          }
+        }
         if (files && files.length) {
           for (let f of files) if (f.type.startsWith("image/")) {
             uploadImage(f, null);

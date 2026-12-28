@@ -4,10 +4,11 @@ import { Plugin, PluginKey, NodeSelection, TextSelection } from '@tiptap/pm/stat
 import { closeHistory } from '@tiptap/pm/history'
 import { init } from './editor.js'
 import { lowlight } from './highlight/languages.js'
+import { svgFile } from './image/svg.js'
 
-// Add-ons (unfurl.js, marker.js, code-tokens.js) plug in here before init() runs.
+// Add-ons (unfurl.js, marker.js, code-tokens.js, gallery.js) plug in here before init() runs.
 window.WbceTiptap = {
   init,
-  api: { Extension, Node, Mark, Plugin, PluginKey, NodeSelection, TextSelection, mergeAttributes, closeHistory, lowlight },
+  api: { Extension, Node, Mark, Plugin, PluginKey, NodeSelection, TextSelection, mergeAttributes, closeHistory, lowlight, svgFile },
   extensions: [],
 }

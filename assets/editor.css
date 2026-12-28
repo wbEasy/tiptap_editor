@@ -29,6 +29,14 @@
   --ev-mono:         var(--wbce-code-font, "Proggy", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
 }
 
+/* ---- What backend themes give every <button> ----
+   Argos: at least 150px wide, capitals, a margin; Flat: at least 28px high. Taken back
+   for the editor's own buttons. Counts more than the theme's "button", less than any
+   class, so the rules of the single buttons below still win. */
+html button:where([class^="ev-"], [class*=" ev-"], .tt-btn, .ev-unfurl-menu button, #tiptap-image-modal button) {
+  min-width: 0; min-height: 0; margin: 0; text-transform: none;
+}
+
 /* ---- Toolbar ---- */
 .ev-toolbar {
   position: sticky; top: var(--ev-sticky-top, 0px); z-index: 200;
@@ -540,6 +548,7 @@
   display: inline-flex; align-items: center; justify-content: center;
 }
 .tt-btn:hover        { background: #3C3530; }
+.tt-btn.danger       { background: transparent; }                  /* themes colour button.danger */
 .tt-btn.danger:hover { background: #5b2b2f; color: #ffb4b4; }
 .tt-sep { width: 1px; height: 20px; background: #44403C; margin: 0 3px; }
 

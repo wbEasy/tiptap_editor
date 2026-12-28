@@ -5,6 +5,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.7.0] - 2026-12-29
+
+### Added
+
+- Galleries take images from the clipboard: a button "Paste", and Ctrl+V while the gallery
+  has the focus, which also takes copied image files. Without https the browser refuses the
+  button; the gallery then asks for Ctrl+V.
+- Pasted SVG code (from Affinity, for example) becomes an image, in the text and in
+  galleries. It is cleaned, and a missing `xmlns`, size or `viewBox` is added. In code, and
+  with Ctrl+Shift+V, it stays text.
+- Every SVG that is uploaded is cleaned on the server (core class `MediaSvg`): script,
+  embedded HTML and event attributes are removed; a broken file is refused.
+
+### Fixed
+
+- With the backend theme "Argos Reloaded" many buttons were far too wide and in capitals:
+  the menu of a link, emojis, table tools, colours, image and import dialog, galleries.
+- Table tools: the delete buttons are red only while pointed at, whatever the theme.
+
+---
+
 ## [1.6.1] - 2026-12-28
 
 ### Changed

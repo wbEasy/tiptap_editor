@@ -87,6 +87,17 @@ $extMap = [
 ];
 $ext = $extMap[$mime];
 
+// Removes script and what else does not draw (WBCE 1.7.0 and newer)
+if ($ext === 'svg' && class_exists('MediaSvg')) {
+    try {
+        MediaSvg::prepare($file['tmp_name']);
+    } catch (DomainException $e) {
+        http_response_code(415);
+        echo json_encode(['error' => $T['err_file_type'] ?? 'File type not allowed']);
+        exit;
+    }
+}
+
 // Target directory: {WB_PATH}/media/pasted/YYYY-MM/
 $subDir  = 'pasted/' . date('Y-m');
 $destDir = WB_PATH . '/media/' . $subDir;

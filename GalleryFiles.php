@@ -238,7 +238,7 @@ final class TiptapGalleryFiles
      *
      * @param string $path as copy(), own() and rename() mean it
      * @return array{src: string, thumb: string, name: string, ext: string, width: int, height: int, thumbWidth: int, thumbHeight: int, edit: bool}
-     *         thumb: the image itself if it has no preview; 0 = size unknown (SVG)
+     *         thumb: the image itself if it has no preview; 0 = size unknown (some SVG)
      * @throws DomainException
      */
     public function image(string $path): array

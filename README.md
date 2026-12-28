@@ -129,6 +129,16 @@ Images that arrive inside pasted HTML as `data:` URIs are uploaded the same way.
 upload fails, the editor says why and inserts nothing — it never falls back to
 embedding the picture in the text.
 
+SVG code from the clipboard, as Affinity copies it or an icon site shows it, becomes an
+image as well: in the text and in galleries, and before a PNG of the same drawing. The
+editor removes scripts and addresses of other servers from it and adds what a file needs
+to be shown and to scale: `xmlns`, size and `viewBox`. In code, and with Ctrl+Shift+V, it
+stays text.
+
+The server cleans every SVG again, files as well as pasted code, with the core's
+`MediaSvg`: script, embedded HTML and event attributes are removed. An SVG that cannot be
+read is refused.
+
 The image menu and the image dialog pick files through the core's `include/MediaPicker`.
 Without it, or without a file manager, their media entries are left out.
 
@@ -143,7 +153,9 @@ a ratio of your own: the image gets `width`, `height` and an `aspect-ratio` styl
 ## Galleries
 
 `/gallery` inserts an empty gallery. Drop images on it, or choose them from the computer
-or the media library; the user needs the right to upload media, else the entry is missing.
+or the media library, or paste them: with the button (needs https or localhost) or with
+Ctrl+V while the gallery has the focus. The user needs the right to upload media, else the
+entry is missing.
 
 Every image has three versions in `media/tiptap/sid_<section_id>/`:
 

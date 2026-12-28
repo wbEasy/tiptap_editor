@@ -36,6 +36,7 @@
     photos: svg('<path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/>', 30),
     disk: svg('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4v12"/>'),
     media: svg('<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'),
+    paste: svg('<path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M12 11v6"/><path d="M9 14h6"/>'),
     tiles: svg('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'),
     list: svg('<rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 5h8"/><path d="M13 9h5"/><path d="M13 15h8"/><path d="M13 19h5"/>'),
     trash: svg('<path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3h6v3"/>'),
@@ -427,6 +428,53 @@
       } });
     }
 
+    /* ---- images from the clipboard ---- */
+
+    /* The button. Browsers hand over the clipboard only on https and localhost, and
+       may ask first; Ctrl+V works everywhere, so the block is made ready for it. */
+    async function fromClipboard() {
+      var files = [], hint = T.gal_paste_none;
+      say('');
+      try {
+        for (var item of await navigator.clipboard.read()) {
+          var svg = await svgOf(item);                     // rather than a PNG of the same drawing
+          if (svg) { files.push(svg); continue; }
+          var type = item.types.find(function (t) { return /^image\//.test(t); });
+          if (!type) continue;
+          var ending = type.slice(6).replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+          files.push(new File([await item.getType(type)], 'image.' + ending, { type: type }));
+        }
+      } catch (e) {
+        files = []; hint = T.gal_paste_key;                // refused, or no such function
+      }
+      if (!alive) return;
+      if (files.length) return addFiles(files);
+      say(hint, true);
+      dom.focus({ preventScroll: true });
+    }
+    async function svgOf(item) {
+      for (var type of ['image/svg+xml', 'text/plain']) {
+        if (item.types.indexOf(type) < 0) continue;
+        var file = api.svgFile(await (await item.getType(type)).text());
+        if (file) return file;
+      }
+      return null;
+    }
+    /* Ctrl+V. On the document: with the focus on a button, the browser reports the
+       paste where the text cursor was last, and the image would land there. */
+    function onPaste(e) {
+      var active = document.activeElement, inside = dom.contains(active);
+      if (!may || !e.clipboardData || !(inside || (dom.classList.contains('is-selected') && editor.view.hasFocus()))) return;
+      var files = e.clipboardData.files, field = inside && active.tagName === 'INPUT';
+      if (field && (!files.length || e.clipboardData.types.indexOf('text/plain') > -1)) return;
+      var svg = api.svgFile(e.clipboardData.getData('text/plain'));
+      if (svg) files = [svg];
+      if (!inside && !files.length) return;                // text replaces the selected block, as always
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (files.length) addFiles(files); else say(T.gal_paste_none);
+    }
+    document.addEventListener('paste', onPaste, true);
+
     /* ---- editing the image or its preview, always from the original ---- */
 
     async function edit(i, which, tool) {
@@ -645,6 +693,7 @@
       if (window.WbceMediaPicker && window.WbceMediaPicker.available()) {
         list.push(labelled('evg-btn' + (small ? ' is-small' : ''), ICON.media, small ? T.gal_media : T.gal_from_media, T.gal_from_media, fromMedia));
       }
+      list.push(labelled('evg-btn' + (small ? ' is-small' : ''), ICON.paste, small ? T.gal_paste : T.gal_from_paste, T.gal_from_paste, fromClipboard));
       return list;
     }
 
@@ -777,6 +826,7 @@
       destroy: function () {
         alive = false;
         document.removeEventListener('submit', beforeSubmit, true);
+        document.removeEventListener('paste', onPaste, true);
         removed.forEach(function (r) { r.close(); });
         clearTimeout(timer); clearTimeout(noteTimer);
       }
