@@ -5,6 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.6.1] - 2026-12-28
+
+### Changed
+
+- PageTree and FileTree show page visibility with the icons of WBCE 1.7.0: a shape and a
+  colour of its own for public, hidden, registered, private, none and deleted.
+- The editor addresses its scripts and style sheets with their change time instead of a
+  hand-raised `?v=` number.
+
+### Fixed
+
+- After an update, browsers could go on using the old `filetree.css` in the editor.
+- README: requirements and installation added; what it says about images is up to date.
+
+---
+
 ## [1.6.0] - 2026-12-26
 
 ### Added

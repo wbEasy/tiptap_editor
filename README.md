@@ -10,10 +10,28 @@ It implements WBCE's `wysiwyg` module contract, so once it is selected under
 `show_wysiwyg_editor()`. But modules can also ask for it by name to implement 
 it for specific text areas only.
 
-The one thing it expects from its surroundings is `modules/MarkdownWbce`, which
-ships with WBCE: the published page borrows highlight.js from there rather than
-carrying a second copy of it (see "Rendering the output on the site"). Everything
-else is in this module.
+The editor and its libraries are in this module. It builds on what WBCE 1.7.0 brings
+along (see below); in particular the published page borrows highlight.js from
+`modules/MarkdownWbce` rather than carrying a second copy of it (see "Rendering the
+output on the site").
+
+## Requirements
+
+- **WBCE CMS 1.7.0.** As long as 1.7.0 is not released, use the current state of its
+  branch `1.7.0` — galleries need the media library of that state.
+- **PHP 8.1** or newer with the extension `fileinfo`.
+- GD with WebP support, to convert pasted images and to make the images of galleries;
+  without it they are kept in the format of the upload.
+- `modules/MarkdownWbce` (ships with WBCE).
+
+## Installation
+
+1. Download `tiptap_editor.zip` from the
+   [latest release](https://github.com/wbEasy/tiptap_editor/releases/latest).
+2. In the backend, install it as a module under **Add-ons**.
+3. Select **TipTap Editor** under **Settings → WYSIWYG editor**.
+
+An update is installed the same way, over the older version.
 
 ## What it is good at
 
@@ -40,8 +58,8 @@ link, `Ctrl+B/I/U` do the obvious.
 - **Not a layout builder.** One column of prose, no free positioning, no grids 
 - **No multi-user editing.** One person per document; nothing is merged or synced live.
 - **No version history of its own.** 
-- **No image pipeline.** Images are stored exactly as they arrive; the resize handle
-  writes a `width` attribute, it does not produce scaled variants.
+- **Not an image tool.** A pasted image is only converted to WebP, and the resize handle
+  writes a `width` attribute. Sizes and thumbnails are made for galleries only.
 - **Note, not Markdown-as-you-type.** Markdown is supported as *import and export*;
   typing `## ` in the editor does not turn into a heading. 
 
@@ -306,6 +324,8 @@ trees stay light; `--wbce-tree-*` in your custom file recolours them on their ow
 | Path                        | What it is                                              |
 | --------------------------- | ------------------------------------------------------- |
 | `include.php`               | The three entry points, asset loading, editor bootstrap |
+| `info.php` / `precheck.php` | Version and the requirements the installer checks       |
+| `resolve_link.php`          | The address behind a link token, for "Open link"        |
 | `texts.php`                 | Loads the texts from `languages/` (English first)       |
 | `languages/*.php`           | All interface texts and error messages, one file per language |
 | `upload.php`                | Paste/drop image endpoint                               |
@@ -329,8 +349,8 @@ trees stay light; `--wbce-tree-*` in your custom file recolours them on their ow
 | `assets/marked.min.js`      | Markdown → HTML for the import dialog                   |
 | `assets/dompurify.min.js`   | Sanitising imported content                             |
 
-After changing any asset, raise the `?v=` number in `include.php` — browsers cache these
-files aggressively.
+The editor addresses its assets with their change time (`?1700000000`), so browsers
+fetch a changed file by themselves.
 
 ## Building the editor
 

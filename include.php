@@ -73,6 +73,10 @@ if (!function_exists('tiptap_instance')) {
         static $assetsLoaded = false;
 
         $modUrl    = WB_URL  . '/modules/tiptap_editor/assets';
+        // Our own files, addressed with their change time: browsers fetch them
+        // anew after every change. Plain tags rather than I::insert…File(), as the
+        // editor also runs where the asset queue is never printed.
+        $asset = static fn (string $name): string => $modUrl . '/' . $name . '?' . (int) @filemtime(__DIR__ . '/assets/' . $name);
         $uploadUrl = WB_URL  . '/modules/tiptap_editor/upload.php';
         $lang      = defined('LANGUAGE') ? strtolower(substr(LANGUAGE, 0, 2)) : 'en';
         // Every interface text, from languages/<LANGUAGE>.php (English where one is missing).
@@ -127,7 +131,7 @@ if (!function_exists('tiptap_instance')) {
                 && defined('WB_PATH') && is_file(WB_PATH . '/include/wbeSelect/plugin.json')) {
                 I::loadPlugin('include/wbeSelect');
             }
-            echo '<link rel="stylesheet" href="' . $modUrl . '/editor.css?v=45">' . "\n";
+            echo '<link rel="stylesheet" href="' . $asset('editor.css') . '">' . "\n";
             // code colours, as the edited page's template chooses them
             foreach (tiptap_code_stylesheets(tiptap_editor_template()) as $css) {
                 echo '<link rel="stylesheet" href="' . $css['url'] . '?' . (int) @filemtime($css['path']) . '">' . "\n";
@@ -139,24 +143,24 @@ if (!function_exists('tiptap_instance')) {
                 echo '<style>@font-face{font-family:"Proggy";src:url("' . WB_URL . $codeFont . '") format("woff");'
                    . 'font-weight:400;font-display:swap}</style>' . "\n";
             }
-            echo '<script src="' . $modUrl . '/marked.min.js"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/dompurify.min.js"></script>' . "\n";
+            echo '<script src="' . $asset('marked.min.js') . '"></script>' . "\n";
+            echo '<script src="' . $asset('dompurify.min.js') . '"></script>' . "\n";
             // filetree.css/js render the FileTree/PageTree node views' live
             // preview with the very same code the frontend uses. Loaded before
             // the bundle: the node views call WbceFileTree.render() as soon as
             // the editor paints its first tree block.
-            echo '<link rel="stylesheet" href="' . $modUrl . '/filetree.css?v=32">' . "\n";
-            echo '<script src="' . $modUrl . '/filetree.js?v=31"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/tiptap.bundle.js?v=58"></script>' . "\n";
-            echo '<script src="' . $modUrl . '/marker.js?v=2"></script>' . "\n";
+            echo '<link rel="stylesheet" href="' . $asset('filetree.css') . '">' . "\n";
+            echo '<script src="' . $asset('filetree.js') . '"></script>' . "\n";
+            echo '<script src="' . $asset('tiptap.bundle.js') . '"></script>' . "\n";
+            echo '<script src="' . $asset('marker.js') . '"></script>' . "\n";
             // names and operators in code blocks (also used on the published page)
-            echo '<script src="' . $modUrl . '/code-tokens.js?v=1"></script>' . "\n";
+            echo '<script src="' . $asset('code-tokens.js') . '"></script>' . "\n";
             // link previews: plugs into the bundle, so it comes right after it
-            echo '<link rel="stylesheet" href="' . $modUrl . '/unfurl.css?v=1">' . "\n";
-            echo '<script src="' . $modUrl . '/unfurl.js?v=1"></script>' . "\n";
+            echo '<link rel="stylesheet" href="' . $asset('unfurl.css') . '">' . "\n";
+            echo '<script src="' . $asset('unfurl.js') . '"></script>' . "\n";
             // galleries: the same, and the backend's messages for "Undo"
-            echo '<link rel="stylesheet" href="' . $modUrl . '/gallery-editor.css?v=1">' . "\n";
-            echo '<script src="' . $modUrl . '/gallery.js?v=1"></script>' . "\n";
+            echo '<link rel="stylesheet" href="' . $asset('gallery-editor.css') . '">' . "\n";
+            echo '<script src="' . $asset('gallery.js') . '"></script>' . "\n";
             Alerts::ensureToastAssets();
             echo '<script>(function(){' .
                  'function setToolbarTop(){' .
