@@ -61,12 +61,9 @@
 
     var lang = getLang(code);
 
-    if (lang) {
-      var badge = document.createElement('span');
-      badge.className = 'ev-code-lang';
-      badge.textContent = lang;
-      pre.appendChild(badge);
-    }
+    // one row at the top right: the copy button, then the language at the edge
+    var tools = document.createElement('span');
+    tools.className = 'ev-code-tools';
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -104,7 +101,14 @@
       });
     });
 
-    pre.appendChild(btn);
+    tools.appendChild(btn);
+    if (lang) {
+      var badge = document.createElement('span');
+      badge.className = 'ev-code-lang';
+      badge.textContent = lang;
+      tools.appendChild(badge);
+    }
+    pre.appendChild(tools);
   }
 
   // HTT (LayoutParser templates) is not part of highlight.js. The editor bundle

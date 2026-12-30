@@ -13,6 +13,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   little grey, and no space below the text in a cell. A template sets its own with
   `--wbce-table-*` (see `assets/prose.css`).
 - The content of a toggle has a white background on the published page.
+- Code blocks on the published page show the language at the right edge; the copy button
+  appears to the left of it.
 
 ### Fixed
 

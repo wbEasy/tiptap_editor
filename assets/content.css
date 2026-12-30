@@ -47,11 +47,16 @@
 
 /* the syntax colours are in code-colorize.css */
 
-/* language badge and copy button, added by prose.js */
-.ev-code-lang {
+/* copy button and language badge, added by prose.js: one row at the top right */
+.ev-code-tools {
   position: absolute;
-  top: 12px;                /* same top and height as .ev-code-copy: one line */
-  right: 40px;
+  top: 12px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ev-code-lang {
   height: 20px;
   line-height: 20px;
   font-size: 12px;
@@ -67,9 +72,6 @@
   text-transform: uppercase;
 }
 .ev-code-copy {
-  position: absolute;
-  top: 12px;                /* same top and height as .ev-code-lang: one line */
-  right: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +89,7 @@
   transition: opacity .15s, background .12s, color .12s, border-color .12s;
   line-height: 1;
 }
-pre:hover > .ev-code-copy,
+pre:hover .ev-code-copy,
 .ev-code-copy:focus-visible { opacity: 1; }
 .ev-code-copy:hover {
   background: var(--wbce-code-button-hover-bg, rgba(255,255,255,.85));
