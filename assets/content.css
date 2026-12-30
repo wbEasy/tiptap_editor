@@ -240,6 +240,7 @@ details.ev-toggle[open] > summary::before { transform: rotate(90deg); }
 details.ev-toggle > .ev-toggle-body {
   padding: 14px 18px;
   border-top: 1px solid #d0d7de;
+  background: white;
 }
 details.ev-toggle > .ev-toggle-body > *:first-child { margin-top: 0; }
 details.ev-toggle > .ev-toggle-body > *:last-child  { margin-bottom: 0; }

@@ -13,7 +13,8 @@
 .ev-gallery[data-cols="2"] { --cols: 2; }
 .ev-gallery[data-cols="4"] { --cols: 4; }
 .ev-gallery[data-cols="5"] { --cols: 5; }
-.ev-gallery-item { position: relative; margin: 0; min-width: 0; }
+/* two classes: a template's "figure" margin must not open gaps between the rows */
+.ev-gallery .ev-gallery-item { position: relative; margin: 0; min-width: 0; }
 .ev-gallery-item a { display: block; overflow: hidden; border-radius: 6px; background: #eceff1; cursor: zoom-in; }
 .ev-gallery-item a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .ev-gallery .ev-gallery-item img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; transition: transform .35s; }

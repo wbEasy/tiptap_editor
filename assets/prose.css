@@ -150,6 +150,10 @@
 }
 
 /* ── Tables ───────────────────────────────────────────────────────────────── */
+/* The colours of the toggle: light grey lines, white rows, every other one a
+   little grey. A template sets its own on :root or .wbce-prose:
+   --wbce-table-line, --wbce-table-color, --wbce-table-head-bg,
+   --wbce-table-head-color, --wbce-table-row-bg, --wbce-table-row-alt-bg */
 .wbce-prose .tableWrapper,
 .wbce-prose table {
   width: 100%;
@@ -166,17 +170,28 @@
 .wbce-prose table th,
 .wbce-prose table td {
   padding: 8px 13px;
-  border: 1px solid #d0d7de;
+  border: 1px solid var(--wbce-table-line, #d0d7de);
+  color: var(--wbce-table-color, #1f2328);
   text-align: left;
   vertical-align: top;
 }
 
+/* text colour and background together: a template's light text would vanish here */
 .wbce-prose table th {
   font-weight: 600;
-  background-color: #f6f8fa;
+  color: var(--wbce-table-head-color, var(--wbce-table-color, #1f2328));
+  background-color: var(--wbce-table-head-bg, #eef1f4);
   white-space: nowrap;
 }
 
-.wbce-prose table tr:nth-child(2n) td {
-  background-color: #f6f8fa;
+.wbce-prose table tr:nth-child(odd) > td {
+  background-color: var(--wbce-table-row-bg, #fff);
 }
+
+.wbce-prose table tr:nth-child(even) > td {
+  background-color: var(--wbce-table-row-alt-bg, #f6f8fa);
+}
+
+/* a cell holds a paragraph: no space below the last one */
+.wbce-prose table th > :last-child,
+.wbce-prose table td > :last-child { margin-bottom: 0; }

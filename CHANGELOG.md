@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- Tables now wear the colours of the toggle: a grey head row, white rows, every other one a
+  little grey, and no space below the text in a cell. A template sets its own with
+  `--wbce-table-*` (see `assets/prose.css`).
+- The content of a toggle has a white background on the published page.
+
+### Fixed
+
+- A table head could be unreadable: a template with a dark head left its light text on the
+  light background of the module.
+- A template's `figure` margin no longer opens gaps between the rows of a gallery.
+
 ## [1.7.1] - 2026-12-30
 
 ### Changed
