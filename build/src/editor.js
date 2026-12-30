@@ -13,7 +13,6 @@ import TaskList from '@tiptap/extension-task-list'
 import Table from '@tiptap/extension-table'
 import TableRow from '@tiptap/extension-table-row'
 import Placeholder from '@tiptap/extension-placeholder'
-import DragHandle from 'tiptap-extension-global-drag-handle'
 import { I18N } from './i18n.js'
 import { uiStrings } from './state.js'
 import { el, formatDatetime, itemHTML, place } from './ui/dom.js'
@@ -29,6 +28,7 @@ import { isSvgCode, svgFile } from './image/svg.js'
 import { EMOJI_CATS, EMOJI_LS_KEY, EMOJI_LS_MAX, EMOJI_SEARCH } from './ui/emoji.js'
 import { lowlight } from './highlight/languages.js'
 import { ListDrag } from './nodes/list-drag.js'
+import { BlockDrag } from './nodes/block-drag.js'
 import { CustomTableCell, CustomTableHeader } from './nodes/table.js'
 import { Toggle, ToggleContent, ToggleSummary } from './nodes/toggle.js'
 import { Callout } from './nodes/callout.js'
@@ -72,7 +72,7 @@ export function init(options) {
     <button type="button" class="ev-tb-btn" data-cmd="setH2" title="${T.cmd_h2}">${TI.h2}</button>
     <button type="button" class="ev-tb-btn" data-cmd="setH3" title="${T.cmd_h3}">${TI.h3}</button>
     <span class="ev-tb-sep"></span>
-    <button type="button" class="ev-tb-btn" data-cmd="codeBlock"    title="${T.cmd_code}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l-2 2l2 2"/><path d="M12 4l2 2l-2 2"/><path d="M8 8l1 -4"/><path d="M17 6a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/></svg></button>
+    <button type="button" class="ev-tb-btn" data-cmd="codeBlock"    title="${T.cmd_code}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="21" height="17" rx="2.5"/><g stroke-width="1.6"><polyline points="7.8,9 4.8,12 7.8,15"/><polyline points="16.2,9 19.2,12 16.2,15"/><line x1="13.2" y1="8" x2="10.8" y2="16"/></g></svg></button>
     <button type="button" class="ev-tb-btn" data-cmd="bulletList"   title="${T.tb_bullet}">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -1040,11 +1040,7 @@ export function init(options) {
     }), Callout, Placeholder.configure({ placeholder: ({ node }) => {
       let type = node.type.name;
       return type === "heading" ? T.ph_heading : type === "fileTree" ? T.ph_filetree : type === "pageTree" ? T.ph_pagetree : type === "toggleSummary" ? T.ph_toggle : type === "codeBlock" ? T.ph_code : T.placeholder;
-    } }), SlashCommand, AnchorId, DragHandle.configure({
-      dragHandleWidth: 22,
-      scrollTreshold: 100,
-      excludedTags: ["li"],
-    }), ...window.WbceTiptap.extensions.map((before) => before({
+    } }), SlashCommand, AnchorId, BlockDrag, ...window.WbceTiptap.extensions.map((before) => before({
       strings: T,
       uploadUrl,
       ftan,

@@ -5,6 +5,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.7.1] - 2026-12-30
+
+### Changed
+
+- The hint "Type / for commands" is shown only while the whole editor is empty, no longer on
+  every empty line.
+- Several selected blocks are moved together when one of them is dragged.
+- A clearer icon for the code block, in the toolbar and in the `/` menu.
+
+### Fixed
+
+- The six dots for moving a block were hard to catch: they vanished in the gap between text
+  and dots. Now they reach up to the text, stay for a moment when the pointer leaves the
+  editor, and stay in place while the mouse button is down.
+- A dragged block could be copied instead of moved, and the page scrolled away as soon as the
+  pointer came within 100 pixels of the window's edge.
+- Blocks narrower than about 70 pixels, small images for example, had no dots.
+
+---
+
 ## [1.7.0] - 2026-12-29
 
 ### Added

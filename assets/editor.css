@@ -233,6 +233,9 @@ html button:where([class^="ev-"], [class*=" ev-"], .tt-btn, .ev-unfurl-menu butt
   content: attr(data-placeholder); color: #bbc0c5;
   float: left; height: 0; pointer-events: none;
 }
+/* "Type / for commands" only while the whole editor is empty, not on every empty line.
+ * Headings, code, trees and toggle titles keep theirs: it says what belongs there. */
+.ev-prose p.is-empty:not(.is-editor-empty)::before { content: none; }
 /* No hint inside a list item (bullet, numbered, task), a quote or the body of a
  * toggle: the marker / bar / frame already says "type here", and the floated hint
  * sat on top of it instead of after it. (The toggle TITLE keeps its hint.) */
@@ -369,6 +372,8 @@ html button:where([class^="ev-"], [class*=" ev-"], .tt-btn, .ev-unfurl-menu butt
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="%238a9097"><circle cx="5" cy="3" r="1.4"/><circle cx="11" cy="3" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/><circle cx="5" cy="13" r="1.4"/><circle cx="11" cy="13" r="1.4"/></g></svg>');
   background-repeat: no-repeat; background-position: center;
 }
+/* easier to hit: up to the text (no gap in which the dots would be lost), and beyond the dots */
+.drag-handle::before { content: ""; position: absolute; inset: -4px -2px -4px -12px; }
 .drag-handle:hover  { background-color: var(--ev-hover); }
 .drag-handle:active { cursor: grabbing; }
 .drag-handle.hide   { opacity: 0; pointer-events: none; }
